@@ -1,0 +1,2872 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Nexora Home — Panduan Produk, Status &amp; Manual Code</title>
+<style>
+  :root {
+    --bg: #f5f7f8;
+    --surface: #ffffff;
+    --surface-2: #eef3f4;
+    --text: #12202a;
+    --muted: #5b6b76;
+    --line: #dce5e8;
+    --accent: #0f766e;
+    --accent-2: #0d9488;
+    --accent-soft: #d9f3ef;
+    --warn: #a16207;
+    --warn-soft: #fef3c7;
+    --danger: #b91c1c;
+    --danger-soft: #fee2e2;
+    --code-bg: #0c1622;
+    --code-head: #142434;
+    --code-text: #dce8f5;
+    --shadow: 0 18px 50px rgba(18, 32, 42, .08);
+    --radius: 16px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b1218;
+      --surface: #111d26;
+      --surface-2: #162630;
+      --text: #e6eef3;
+      --muted: #9bb0bb;
+      --line: #233844;
+      --accent: #2dd4bf;
+      --accent-2: #5eead4;
+      --accent-soft: #123b38;
+      --warn: #fbbf24;
+      --warn-soft: #3b2f12;
+      --danger: #f87171;
+      --danger-soft: #3f1d1d;
+      --shadow: 0 18px 50px rgba(0, 0, 0, .35);
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+      Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .skip {
+    position: absolute;
+    left: -999px;
+    top: 8px;
+    background: var(--surface);
+    color: var(--text);
+    padding: 10px 14px;
+    border-radius: 8px;
+    z-index: 100;
+  }
+  .skip:focus { left: 8px; }
+
+  .wrap {
+    width: min(1240px, calc(100% - 48px));
+    margin: 0 auto;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(900px 420px at 15% -10%, rgba(45, 212, 191, .22), transparent 60%),
+      radial-gradient(700px 380px at 95% 0%, rgba(59, 130, 246, .18), transparent 55%),
+      linear-gradient(145deg, #08131c 0%, #0b1f2a 48%, #0d2b33 100%);
+    color: #eaf6f8;
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px);
+    background-size: 42px 42px;
+    mask-image: linear-gradient(to bottom, black, transparent 85%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    padding: 64px 0 56px;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 18px;
+    padding: 6px 12px;
+    border: 1px solid rgba(94, 234, 212, .32);
+    border-radius: 999px;
+    background: rgba(94, 234, 212, .08);
+    color: #9ff3e6;
+    font-size: .76rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  .eyebrow .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #2dd4bf;
+    box-shadow: 0 0 0 4px rgba(45, 212, 191, .15);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(280px, .65fr);
+    gap: 44px;
+    align-items: center;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(2.6rem, 6vw, 4.6rem);
+    line-height: 1.02;
+    letter-spacing: -.045em;
+    font-weight: 800;
+  }
+
+  .hero h1 span {
+    color: #5eead4;
+  }
+
+  .lede {
+    max-width: 680px;
+    margin: 22px 0 0;
+    color: #b9ced7;
+    font-size: clamp(1rem, 1.6vw, 1.2rem);
+    line-height: 1.7;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    font-weight: 700;
+    font-size: .93rem;
+    line-height: 1;
+    text-decoration: none;
+    transition: transform .16s ease, background .16s ease, border-color .16s ease;
+  }
+
+  .btn:hover { text-decoration: none; transform: translateY(-1px); }
+
+  .btn.primary {
+    background: #2dd4bf;
+    color: #05201d;
+  }
+  .btn.primary:hover { background: #5eead4; }
+
+  .btn.ghost {
+    border-color: rgba(255, 255, 255, .22);
+    color: #eaf6f8;
+    background: rgba(255, 255, 255, .04);
+  }
+  .btn.ghost:hover { background: rgba(255, 255, 255, .1); }
+
+  .hero-card {
+    padding: 24px;
+    border: 1px solid rgba(255, 255, 255, .14);
+    border-radius: 20px;
+    background: linear-gradient(160deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .03));
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .28);
+    backdrop-filter: blur(10px);
+  }
+
+  .hero-card .status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    color: #9ff3e6;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  .hero-card .pulse {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #2dd4bf;
+    box-shadow: 0 0 0 0 rgba(45, 212, 191, .6);
+    animation: pulse 2.2s infinite;
+  }
+
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(45, 212, 191, .55); }
+    70% { box-shadow: 0 0 0 10px rgba(45, 212, 191, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0); }
+  }
+
+  .hero-card strong {
+    display: block;
+    font-size: 1.25rem;
+    letter-spacing: -.02em;
+  }
+
+  .hero-card p {
+    margin: 6px 0 0;
+    color: #a9c0c9;
+    font-size: .9rem;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .hero-stat {
+    padding: 12px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, .18);
+    border: 1px solid rgba(255, 255, 255, .08);
+  }
+
+  .hero-stat b {
+    display: block;
+    font-size: 1.05rem;
+    color: #f0fbfd;
+  }
+
+  .hero-stat span {
+    display: block;
+    margin-top: 2px;
+    color: #8fa9b3;
+    font-size: .72rem;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+  }
+
+  /* ---------- Layout ---------- */
+  .layout {
+    display: grid;
+    grid-template-columns: 252px minmax(0, 1fr);
+    gap: 48px;
+    align-items: start;
+    padding: 46px 0 84px;
+  }
+
+  .sidebar {
+    position: sticky;
+    top: 22px;
+    align-self: start;
+  }
+
+  .toc {
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+
+  .toc-title {
+    margin: 0 0 10px;
+    padding: 0 8px;
+    color: var(--muted);
+    font-size: .7rem;
+    font-weight: 800;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+
+  .toc a {
+    display: block;
+    padding: 7px 10px;
+    border-left: 2px solid transparent;
+    border-radius: 0 7px 7px 0;
+    color: var(--muted);
+    font-size: .84rem;
+    font-weight: 600;
+    line-height: 1.35;
+    text-decoration: none;
+    transition: background .15s ease, color .15s ease, border-color .15s ease;
+  }
+
+  .toc a:hover {
+    color: var(--text);
+    background: var(--surface-2);
+    text-decoration: none;
+  }
+
+  .toc a.active {
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-left-color: var(--accent);
+  }
+
+  .sidebar-note {
+    margin-top: 14px;
+    padding: 14px;
+    border: 1px dashed var(--line);
+    border-radius: 12px;
+    color: var(--muted);
+    font-size: .78rem;
+    line-height: 1.55;
+  }
+
+  main { min-width: 0; }
+
+  section {
+    padding: 8px 0 42px;
+    border-bottom: 1px solid var(--line);
+    scroll-margin-top: 22px;
+  }
+
+  section:last-child { border-bottom: 0; padding-bottom: 10px; }
+
+  .kicker {
+    margin: 0 0 8px;
+    color: var(--accent);
+    font-size: .74rem;
+    font-weight: 800;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+
+  h2 {
+    margin: 0 0 14px;
+    font-size: clamp(1.55rem, 2.6vw, 2.05rem);
+    line-height: 1.2;
+    letter-spacing: -.03em;
+  }
+
+  h3 {
+    margin: 30px 0 10px;
+    font-size: 1.08rem;
+    line-height: 1.35;
+    letter-spacing: -.01em;
+  }
+
+  h4 {
+    margin: 22px 0 8px;
+    font-size: .98rem;
+  }
+
+  p { margin: 0 0 14px; }
+
+  .lead {
+    color: var(--muted);
+    font-size: 1.04rem;
+    line-height: 1.75;
+  }
+
+  ul, ol { margin: 10px 0 16px; padding-left: 22px; }
+  li { margin: 6px 0; }
+  li::marker { color: var(--accent); }
+
+  .clean { list-style: none; padding-left: 0; }
+  .clean li {
+    position: relative;
+    padding-left: 26px;
+  }
+  .clean li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--accent);
+    font-weight: 800;
+  }
+
+  .cross li::before { content: "×"; color: var(--danger); }
+
+  /* ---------- Cards ---------- */
+  .grid-2, .grid-3 {
+    display: grid;
+    gap: 16px;
+    margin: 18px 0;
+  }
+  .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  .card {
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+  }
+
+  .card h3, .card h4 {
+    margin-top: 0;
+    margin-bottom: 6px;
+  }
+
+  .card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: .9rem;
+    line-height: 1.6;
+  }
+
+  .card .icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    margin-bottom: 10px;
+    border-radius: 9px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 1rem;
+  }
+
+  /* ---------- Status tiles ---------- */
+  .status-tiles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin: 20px 0;
+  }
+  .status-tile {
+    padding: 16px 18px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+  }
+  .status-tile b {
+    display: block;
+    font-size: 1.65rem;
+    line-height: 1.1;
+    letter-spacing: -.03em;
+  }
+  .status-tile span {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: .74rem;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  a.card { color: inherit; text-decoration: none; }
+  a.card:hover { text-decoration: none; border-color: var(--accent); }
+
+  /* ---------- Callouts ---------- */
+  .callout {
+    margin: 18px 0;
+    padding: 15px 16px;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    background: var(--surface);
+    font-size: .92rem;
+  }
+
+  .callout p:last-child { margin-bottom: 0; }
+
+  .callout strong { display: block; margin-bottom: 4px; }
+
+  .callout.warn {
+    border-left-color: var(--warn);
+    background: var(--warn-soft);
+  }
+
+  .callout.danger {
+    border-left-color: var(--danger);
+    background: var(--danger-soft);
+  }
+
+  .callout.ok {
+    border-left-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  /* ---------- Flow ---------- */
+  .flow {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+    margin: 20px 0;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    overflow-x: auto;
+  }
+
+  .flow-node {
+    flex: 1 1 170px;
+    min-width: 150px;
+    padding: 13px 14px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background: var(--surface-2);
+  }
+
+  .flow-node b {
+    display: block;
+    font-size: .9rem;
+  }
+
+  .flow-node span {
+    display: block;
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: .74rem;
+  }
+
+  .flow-node.accent {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .flow-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 62px;
+    color: var(--muted);
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+
+  .flow-arrow::before {
+    content: "→";
+    margin-right: 4px;
+    color: var(--accent);
+    font-size: 1rem;
+  }
+
+  /* ---------- Tables ---------- */
+  .table-wrap {
+    margin: 16px 0;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow-x: auto;
+    background: var(--surface);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .88rem;
+  }
+
+  th, td {
+    padding: 11px 13px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    background: var(--surface-2);
+    color: var(--muted);
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  tr:last-child td { border-bottom: 0; }
+
+  td code, li code, p code, .callout code {
+    padding: .13em .35em;
+    border-radius: 5px;
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: .88em;
+  }
+
+  /* ---------- Steps ---------- */
+  .steps {
+    list-style: none;
+    margin: 20px 0;
+    padding: 0;
+    counter-reset: step;
+  }
+
+  .steps > li {
+    position: relative;
+    margin: 0 0 22px;
+    padding-left: 54px;
+    counter-increment: step;
+  }
+
+  .steps > li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: .9rem;
+    font-weight: 800;
+    box-shadow: 0 0 0 5px var(--accent-soft);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .steps > li::before { color: #06201d; }
+  }
+
+  .steps h3 {
+    margin: 3px 0 6px;
+    font-size: 1rem;
+  }
+
+  .steps p:last-child { margin-bottom: 0; }
+
+  /* ---------- Code ---------- */
+  .code {
+    margin: 16px 0;
+    border-radius: 13px;
+    border: 1px solid #1d3446;
+    background: var(--code-bg);
+    overflow: hidden;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, .16);
+  }
+
+  .code-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 14px;
+    border-bottom: 1px solid #1d3446;
+    background: var(--code-head);
+    color: #8fa8b8;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: .74rem;
+  }
+
+  .code-head .file {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .code-head .file::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #2dd4bf;
+    box-shadow: 14px 0 0 #fbbf24, 28px 0 0 #f87171;
+    margin-right: 22px;
+    flex: 0 0 auto;
+  }
+
+  .copy {
+    flex: 0 0 auto;
+    padding: 5px 10px;
+    border: 1px solid #2b4a60;
+    border-radius: 6px;
+    background: #162b3c;
+    color: #c7dbea;
+    font: inherit;
+    font-size: .72rem;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease;
+  }
+
+  .copy:hover { background: #1d3a4f; border-color: #3b6685; }
+  .copy:focus-visible { outline: 2px solid #2dd4bf; outline-offset: 2px; }
+
+  .code pre {
+    margin: 0;
+    padding: 18px;
+    overflow-x: auto;
+    tab-size: 2;
+  }
+
+  .code code {
+    padding: 0;
+    background: none;
+    color: var(--code-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: .82rem;
+    line-height: 1.68;
+    white-space: pre;
+  }
+
+  /* ---------- Misc ---------- */
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: .7rem;
+    font-weight: 800;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    vertical-align: middle;
+  }
+
+  .badge.warn { background: var(--warn-soft); color: var(--warn); }
+  .badge.danger { background: var(--danger-soft); color: var(--danger); }
+
+  .kbd {
+    display: inline-block;
+    min-width: 22px;
+    padding: 1px 6px;
+    border: 1px solid var(--line);
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    background: var(--surface-2);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: .78em;
+    text-align: center;
+  }
+
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0 0;
+  }
+
+  .meta-row span {
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--muted);
+    background: var(--surface);
+    font-size: .76rem;
+    font-weight: 600;
+  }
+
+  .checklist {
+    list-style: none;
+    padding: 0;
+    margin: 18px 0;
+  }
+
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 0 0 10px;
+    padding: 11px 13px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+  }
+
+  .checklist input {
+    width: 17px;
+    height: 17px;
+    margin: 3px 0 0;
+    accent-color: var(--accent);
+    flex: 0 0 auto;
+  }
+
+  footer {
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 24px 0;
+    color: var(--muted);
+    font-size: .8rem;
+  }
+
+  noscript .callout { margin-top: 0; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 980px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 30px; }
+    .hero-card { max-width: 460px; }
+    .layout { grid-template-columns: 1fr; gap: 28px; padding-top: 30px; }
+    .sidebar { position: static; }
+    .toc {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2px;
+    }
+    .toc-title { grid-column: 1 / -1; }
+    .sidebar-note { display: none; }
+    .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 640px) {
+    .wrap { width: min(100% - 28px, 1240px); }
+    .hero-inner { padding: 44px 0 40px; }
+    .hero-stats { grid-template-columns: 1fr; }
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .status-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .toc { grid-template-columns: 1fr; }
+    .flow { flex-direction: column; }
+    .flow-arrow { min-width: 0; padding: 2px 0; }
+    .flow-arrow::before { content: "↓"; }
+    .steps > li { padding-left: 46px; }
+    .steps > li::before { width: 32px; height: 32px; }
+  }
+
+  @media print {
+    .hero { background: #0b1f2a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .sidebar, .hero-actions, .copy { display: none !important; }
+    .layout { display: block; padding: 24px 0; }
+    .code { break-inside: avoid; }
+    .code pre { white-space: pre-wrap; }
+    section { break-inside: avoid; }
+    a { color: inherit; text-decoration: underline; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Lewati ke isi panduan</a>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow"><span class="dot"></span> Nexora • Phase 9B • Home</p>
+        <h1>Nexora <span>Home</span></h1>
+        <p class="lede">
+          Panduan lengkap untuk memahami produk, fungsi, dan cara menghubungkan
+          perangkat ESP32/STM32/Arduino/Jetson ke broker MQTT bawaan Nexora —
+          semuanya lokal di jaringan rumah, tanpa Mosquitto, Node-RED, atau cloud.
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#status">Lihat status</a>
+          <a class="btn ghost" href="#produk">Mulai membaca</a>
+          <a class="btn ghost" href="#firmware">Kode ESP32</a>
+        </div>
+        <div class="meta-row">
+          <span>Nexora 0.15.0</span>
+          <span>Schema v6</span>
+          <span>MQTT 3.1.1</span>
+          <span>TLS 1.2+</span>
+          <span>340 test</span>
+          <span>Interop 13/13</span>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="Ringkasan broker">
+        <div class="status"><span class="pulse"></span> Local broker · interop 13/13</div>
+        <strong>MQTT over TLS</strong>
+        <p>Berjalan di dalam aplikasi Nexora. Hanya menerima peer LAN dan loopback.</p>
+        <div class="hero-stats">
+          <div class="hero-stat"><b>8883</b><span>Port default</span></div>
+          <div class="hero-stat"><b>10</b><span>Target node</span></div>
+          <div class="hero-stat"><b>16</b><span>Maks. client</span></div>
+          <div class="hero-stat"><b>7 hari</b><span>Retensi history</span></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<noscript>
+  <div class="wrap" style="padding-top:20px">
+    <div class="callout warn">
+      <strong>JavaScript nonaktif</strong>
+      <p>
+        Blok kode panjang di panduan ini dimuat dengan JavaScript. Aktifkan
+        JavaScript di browser untuk melihat dan menyalin kode ESP32 lengkap.
+      </p>
+    </div>
+  </div>
+</noscript>
+
+<div class="wrap layout">
+  <aside class="sidebar">
+    <nav class="toc" aria-label="Daftar isi">
+      <p class="toc-title">Daftar isi</p>
+      <a href="#status">Status proyek &amp; verifikasi</a>
+      <a href="#produk">1. Produk ini apa?</a>
+      <a href="#fungsi">2. Fungsi utama</a>
+      <a href="#topik">3. Topik &amp; payload</a>
+      <a href="#xcode">4. Setup di macOS + Xcode</a>
+      <a href="#node">5. Tambah node di Nexora</a>
+      <a href="#otomasi">5b. Rooms, scenes &amp; schedules</a>
+      <a href="#clipboard-pwa">5c. Clipboard di browser</a>
+      <a href="#display">5d. Display &amp; night filter</a>
+      <a href="#modul-toggle">5e. Modul on/off</a>
+      <a href="#stock">5f. Stock &amp; watchlist</a>
+      <a href="#firmware">6. Manual code ESP32</a>
+      <a href="#verifikasi">7. Verifikasi end-to-end</a>
+      <a href="#troubleshooting">8. Troubleshooting</a>
+      <a href="#keamanan">9. Keamanan &amp; keselamatan</a>
+      <a href="#batasan">10. Batasan Phase 9B</a>
+      <a href="#checklist">11. Checklist</a>
+    </nav>
+    <div class="sidebar-note">
+      <strong>Tips:</strong> buka file ini di Safari atau Chrome. Tombol
+      <em>Salin</em> pada blok kode memakai clipboard browser.
+    </div>
+  </aside>
+
+  <main id="main">
+
+    <section id="status">
+      <p class="kicker">00 — Status</p>
+      <h2>Status proyek &amp; verifikasi</h2>
+      <p class="lead">
+        Ringkasan kondisi Nexora <strong>0.15.0 build 27</strong> pada 14 Desember 2026:
+        apa yang sudah terbukti, apa yang belum diuji, dan di mana buktinya.
+        Halaman manual di bawah tetap menjadi panduan pemasangan utama.
+      </p>
+
+      <div class="status-tiles">
+        <div class="status-tile"><b>0.15.0</b><span>Versi app</span></div>
+        <div class="status-tile"><b>27</b><span>Build</span></div>
+        <div class="status-tile"><b>6</b><span>Schema SQLite</span></div>
+        <div class="status-tile"><b>8883</b><span>Port MQTT TLS</span></div>
+        <div class="status-tile"><b>340</b><span>Swift test lulus</span></div>
+        <div class="status-tile"><b>13/13</b><span>Interop MQTT</span></div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="badge">Lulus</span>
+          <h3>Build &amp; test</h3>
+          <p>Debug build sukses, 340 Swift test lulus tanpa kegagalan, dan bundle Release 0.15.0 terpasang di <code>/Applications/Nexora.app</code>.</p>
+        </div>
+        <div class="card">
+          <span class="badge">Lulus</span>
+          <h3>Broker MQTT</h3>
+          <p>TLS pada port 8883, hanya LAN/loopback, token per node, ACL ketat, retained, LWT, keep-alive, dan QoS 0/1.</p>
+        </div>
+        <div class="card">
+          <span class="badge">Baru</span>
+          <h3>Rooms, scenes, schedules</h3>
+          <p>Node bisa dikelompokkan per ruang, scene menjalankan banyak endpoint sekaligus, dan schedule menjalankan scene pada hari serta jam lokal.</p>
+        </div>
+        <div class="card">
+          <span class="badge">Baru</span>
+          <h3>PWA Home</h3>
+          <p>Tab Home di browser LAN menampilkan ruang, node, state terbaru, scene, dan schedule. Butuh <code>homeRead</code>; kontrol butuh <code>homeControl</code>.</p>
+        </div>
+        <div class="card">
+          <span class="badge">Baru</span>
+          <h3>Clipboard di PWA</h3>
+          <p>Tab Clipboard read-only muncul bila perangkat punya kapabilitas <code>clipboard</code>. Riwayat bisa dicari dan dibaca, teks disalin ke perangkat browser, atau item dikirim kembali ke clipboard Mac. Browser tidak bisa membuat entri baru.</p>
+        </div>
+        <div class="card">
+          <span class="badge">Baru</span>
+          <h3>Stock di PWA</h3>
+          <p>Dengan kapabilitas <code>stock</code>, perangkat bisa memilih watchlist, mengganti rentang 1D–1Y, dan membuka chart SVG. Sepenuhnya read-only: tidak bisa mengubah watchlist atau mengirim order.</p>
+        </div>
+        <div class="card">
+          <span class="badge">Data</span>
+          <h3>State terbaru di RAM</h3>
+          <p>Hanya nilai terakhir per endpoint yang ditahan di memori. Riwayat di SQLite dibatasi 7 hari / 50.000 baris.</p>
+        </div>
+        <div class="card">
+          <span class="badge">Baru</span>
+          <h3>Riwayat Clip hemat memori</h3>
+          <p>Daftar Clip hanya memuat kolom yang ditampilkan. Blob RTF (hingga 1 MB per item) dibaca satu per satu saat item disalin kembali, dan pembersihan riwayat tidak memuat ulang isi teks atau RTF.</p>
+        </div>
+        <div class="card">
+          <span class="badge">Baru</span>
+          <h3>Display &amp; night filter</h3>
+          <p>Preset resolusi 4K (3840 × 2160 sampai 2304 × 1296), filter hangat, dan reduce white point ala iOS yang sekaligus meredupkan layar — semuanya dalam satu tabel gamma sekitar 12 KB per layar, plus panel cepat di menu bar. Tanpa overlay, tanpa klik yang terhalang, dan warna screenshot tetap asli.</p>
+        </div>
+        <div class="card">
+          <span class="badge">Baru</span>
+          <h3>Stock &amp; watchlist</h3>
+          <p>Dua belas portofolio default dari Yahoo Finance plus empat watchlist gabungan: harga, perubahan persen, sparkline 1D/1M/6M/YTD/1Y, dan chart dengan rentang yang sama. Watchlist disimpan sebagai JSON yang bisa diedit, di-cache lima menit, dan tidak pernah dianggap sebagai kepemilikan. Perangkat yang dipasangkan juga bisa membuka tab Stock read-only di PWA.</p>
+        </div>
+        <div class="card">
+          <span class="badge">Baru</span>
+          <h3>Modul on/off</h3>
+          <p>Di Settings → Modules, setiap modul fitur bisa dimatikan. Modul yang mati tidak dijalankan sama sekali, sehingga service, timer, listener, dan memorinya ikut berhenti sampai Nexora dibuka ulang.</p>
+        </div>
+        <div class="card">
+          <span class="badge warn">Belum diuji</span>
+          <h3>Hardware fisik</h3>
+          <p>ESP32/STM32/Arduino/Jetson nyata, trust TLS di perangkat, dan pengukuran memori 24 jam belum dilakukan.</p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>Yang belum ada (disengaja)</strong>
+        <p>
+          QoS 2, persistent session, MQTT 5, MQTT over WebSocket, clustering,
+          bridge Mosquitto/Home Assistant, mapping topik firmware lama,
+          UI riwayat telemetri, automation rules lanjutan, relay macOS ↔ macOS,
+          compose clipboard dari browser, dan relay cloud atau listener publik.
+        </p>
+      </div>
+
+      <h3>Klien uji MQTT eksternal</h3>
+      <p>
+        <code>Scripts/mqtt-test-client/mqtt_test_client.py</code> adalah klien MQTT 3.1.1
+        tanpa dependensi. Ia bisa dipakai manual terhadap app yang sedang berjalan,
+        atau otomatis lewat harness. Cara menjalankannya ada di
+        <a href="#verifikasi">bagian 7 — Verifikasi end-to-end</a>.
+      </p>
+      <p>
+        Harness <code>Scripts/test-mqtt-client.sh</code> mengompilasi
+        <code>MQTTPacket</code>, <code>MQTTBroker</code>,
+        <code>MQTTNetworkServer</code>, dan generator TLS yang sama ke proses CLI
+        tanpa sandbox. Tidak ada broker tiruan atau salinan implementasi. App dan
+        XCTest host berjalan di App Sandbox, sehingga tidak boleh menjalankan Python.
+      </p>
+
+      <h3>Matriks 13 pemeriksaan</h3>
+      <p>Semua dijalankan terhadap broker Swift asli melalui TLS, bukan mock.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Pemeriksaan</th><th>Yang dibuktikan</th><th>Hasil</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>Koneksi TLS + token</td><td>Handshake TLS, CONNECT, CONNACK 0</td><td><span class="badge">Pass</span></td></tr>
+            <tr><td>2</td><td>SUBSCRIBE wildcard QoS 1</td><td><code>nexora/&lt;node&gt;/#</code> diterima</td><td><span class="badge">Pass</span></td></tr>
+            <tr><td>3</td><td>State retained + PUBACK</td><td>QoS 1, packet ID, penyimpanan retained</td><td><span class="badge">Pass</span></td></tr>
+            <tr><td>4</td><td>PINGREQ / PINGRESP</td><td>Jalur keep-alive</td><td><span class="badge">Pass</span></td></tr>
+            <tr><td>5</td><td>Peer dengan token node sama</td><td>Dua sesi, client ID berbeda</td><td><span class="badge">Pass</span></td></tr>
+            <tr><td>6</td><td>Perintah <code>/set</code></td><td>ID dan value sampai ke node</td><td><span class="badge">Pass</span></td></tr>
+            <tr><td>7</td><td><code>/ack</code> QoS 1</td><td>Topik acknowledgment diterima</td><td><span class="badge">Pass</span></td></tr>
+            <tr><td>8</td><td>Retained untuk subscriber baru</td><td>Replay state dengan flag retain</td><td><span class="badge">Pass</span></td></tr>
+            <tr><td>9</td><td>Last will setelah putus mendadak</td><td>LWT <code>offline</code> dikirim</td><td><span class="badge">Pass</span></td></tr>
+            <tr><td>10</td><td>Availability offline retained</td><td>Node baru melihat status offline</td><td><span class="badge">Pass</span></td></tr>
+            <tr><td>11</td><td>SUBSCRIBE di luar prefix</td><td>SUBACK <code>0x80</code>, tanpa lintas node</td><td><span class="badge">Pass</span></td></tr>
+            <tr><td>12</td><td>PUBLISH di luar prefix</td><td>Sesi ACL ditutup broker</td><td><span class="badge">Pass</span></td></tr>
+            <tr><td>13</td><td>Token salah</td><td>CONNACK 4</td><td><span class="badge">Pass</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Hasil verifikasi terakhir</h3>
+      <p>
+        Dijalankan pada macOS Apple silicon dengan broker TLS loopback, Python 3.14.10
+        (OpenSSL 3.5.9), dan Apple Python 3.9 (jalur pinning fingerprint).
+      </p>
+      <div class="code">
+        <div class="code-head">
+          <span class="file">Output — Scripts/test-mqtt-client.sh</span>
+          <button class="copy" type="button" data-copy>Salin</button>
+        </div>
+        <pre><code>[PASS] 1. TLS connect and token authentication
+[PASS] 2. Wildcard SUBSCRIBE granted at QoS 1
+[PASS] 3. Retained state publish and PUBACK
+[PASS] 4. PINGREQ and PINGRESP
+[PASS] 5. Peer connection with the same node token
+[PASS] 6. /set command delivered with id and value
+[PASS] 7. Node /ack publish accepted at QoS 1
+[PASS] 8. Retained state delivered to a late subscriber
+[PASS] 9. Last will (offline) after abrupt disconnect
+[PASS] 10. Retained offline availability for a late subscriber
+[PASS] 11. SUBSCRIBE outside node prefix returns 0x80
+[PASS] 12. Publish outside node prefix closes the session
+[PASS] 13. Wrong token rejected with CONNACK 4
+
+Summary: 13 passed, 0 failed in 0.01s
+ALL CHECKS PASSED</code></pre>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Swift test suite</h3>
+          <p><strong>340 test, 0 gagal.</strong> Termasuk codec MQTT, auth broker, routing, retain, LWT, ACL, keep-alive, repository schema v6, pruning, rooms, scene, schedule, LAN Home, route clipboard LAN, route Stock LAN, timeline Notes, normalisasi HTML Apple Notes, keamanan preview, pencocokan preset Display, matematika gamma (warmth dan reduce white point), perilaku tetap hidup setelah window ditutup, filter modul on/off, parsing watchlist Stock, rentang 1D–1Y, dan penggabungan All US/All IHSG/All Crypto/All Overall, serta satu round-trip CONNACK lewat <code>NWListener</code> loopback sungguhan.</p>
+        </div>
+        <div class="card">
+          <h3>Bundle aplikasi</h3>
+          <p><strong>Nexora.app 0.15.0 build 27</strong> adalah bundle Release nyata di <code>/Applications</code>. Verifikasi <code>codesign --verify --deep --strict</code> lulus dengan ad-hoc signing.</p>
+        </div>
+      </div>
+
+      <h3>Peta dokumen</h3>
+      <p>
+        Halaman ini adalah dokumen utama untuk manusia. File <code>.md</code> sengaja
+        dibuat ringkas sebagai konteks kerja untuk AI atau developer berikutnya.
+      </p>
+      <div class="grid-2">
+        <a class="card" href="README.md"><h3>README.md</h3><p>Pintu masuk singkat: status, quickstart build/test, dan tautan dokumen.</p></a>
+        <a class="card" href="AGENTS.md"><h3>AGENTS.md</h3><p>Orientasi untuk AI: perintah, invariant arsitektur, batas MQTT, dan gotcha.</p></a>
+        <a class="card" href="ARCHITECTURE_FLOW.md"><h3>ARCHITECTURE_FLOW.md</h3><p>Referensi desain mendalam; dibaca hanya saat butuh konteks lebih rinci.</p></a>
+        <a class="card" href="CHANGELOG.md"><h3>CHANGELOG.md</h3><p>Riwayat versi dan sumber nomor versi untuk <code>build-app.sh</code>.</p></a>
+        <a class="card" href="Documentation/MQTT-Test-Client.md"><h3>Documentation/MQTT-Test-Client.md</h3><p>Cara pakai klien, matriks cek, hasil, dan troubleshooting.</p></a>
+      </div>
+
+      <div class="callout warn">
+        <strong>Keselamatan listrik</strong>
+        <p>
+          Beban 220–230 V wajib memakai relay/SSR bersertifikat, opto-isolasi, fuse,
+          earth, enclosure, dan saklar override fisik. Jangan pernah menghubungkan pin
+          MCU langsung ke mains. Nexora hanya mengirim perintah; fail-safe dan kontrol
+          lokal tetap di firmware serta hardware. Rincian ada di
+          <a href="#keamanan">bagian 9 — Keamanan &amp; keselamatan</a>.
+        </p>
+      </div>
+    </section>
+
+    <section id="produk">
+      <p class="kicker">01 — Orientasi</p>
+      <h2>Produk ini apa?</h2>
+      <p class="lead">
+        <strong>Nexora</strong> adalah hub ekosistem personal local-first untuk macOS.
+        <strong>Nexora Home</strong> adalah modul di dalamnya yang mengubah Mac menjadi
+        broker MQTT lokal untuk perangkat rumah: lampu, kipas, motor, relay, dan sensor.
+      </p>
+
+      <div class="flow" aria-label="Alur data">
+        <div class="flow-node">
+          <b>Perangkat</b>
+          <span>ESP32 / STM32 / Arduino / Jetson</span>
+        </div>
+        <div class="flow-arrow">MQTT/TLS</div>
+        <div class="flow-node accent">
+          <b>Nexora Home</b>
+          <span>Broker • ACL • state • command • UI</span>
+        </div>
+        <div class="flow-arrow">Lokal</div>
+        <div class="flow-node">
+          <b>SQLite</b>
+          <span>Node, endpoint, state, history, command</span>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="icon">⌂</div>
+          <h3>Nexora = hub</h3>
+          <p>
+            Aplikasi SwiftUI yang menyatukan Clip, Files, Notes, Devices, Home, dan AI
+            dalam satu tempat. Semua data inti tetap di Mac Anda.
+          </p>
+        </div>
+        <div class="card">
+          <div class="icon">◉</div>
+          <h3>Home = pintu IoT</h3>
+          <p>
+            Broker MQTT 3.1.1 yang ditulis dengan Swift murni. Tidak perlu memasang
+            Mosquitto atau Node-RED; cukup aktifkan di Settings.
+          </p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>Pembagian tanggung jawab</strong>
+        <p>
+          Nexora hanya menangani <em>interkoneksi</em>: transport MQTT, autentikasi node,
+          ACL, state terbaru, command, dan UI. Logika lokal seperti UART, serial, RS485,
+          ESP-NOW, pembacaan sensor, dan kontrol relay tetap berada di firmware
+          masing-masing perangkat.
+        </p>
+      </div>
+
+      <h3>Yang bukan cakupan produk ini</h3>
+      <ul class="clean cross">
+        <li>Bukan cloud IoT dan tidak memerlukan akun online.</li>
+        <li>Bukan Home Assistant, bukan Mosquitto, dan bukan bridge MQTT ke internet.</li>
+        <li>Bukan framework firmware; Nexora tidak meng-upload sketch ke board.</li>
+        <li>Bukan pengganti kontraktor listrik untuk instalasi mains.</li>
+      </ul>
+    </section>
+
+    <section id="fungsi">
+      <p class="kicker">02 — Fitur</p>
+      <h2>Fungsi utama</h2>
+      <p class="lead">
+        Home dirancang untuk rumah kecil: target maksimal 10 node, lalu lintas LAN,
+        dan memori yang tetap rendah.
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon">⇄</div>
+          <h3>Broker bawaan</h3>
+          <p>MQTT 3.1.1 QoS 0/1, retained message, last will, keep-alive, dan clean session.</p>
+        </div>
+        <div class="card">
+          <div class="icon">⌁</div>
+          <h3>TLS 1.2+</h3>
+          <p>Port default <code>8883</code>, memakai identitas TLS yang sama dengan LAN server.</p>
+        </div>
+        <div class="card">
+          <div class="icon">⚿</div>
+          <h3>Token per node</h3>
+          <p>Client ID + token sekali tampil. Yang disimpan hanya hash SHA-256.</p>
+        </div>
+        <div class="card">
+          <div class="icon">▦</div>
+          <h3>ACL ketat</h3>
+          <p>Node hanya boleh publish/subscribe di bawah <code>nexora/&lt;nodeID&gt;/</code>.</p>
+        </div>
+        <div class="card">
+          <div class="icon">◐</div>
+          <h3>Kontrol di Home</h3>
+          <p>Toggle untuk boolean, stepper untuk angka, dan nilai read-only untuk sensor/teks.</p>
+        </div>
+        <div class="card">
+          <div class="icon">▦</div>
+          <h3>Rooms &amp; zones</h3>
+          <p>Kelompokkan node per ruang. Filter di app dan PWA memakai ruang yang sama.</p>
+        </div>
+        <div class="card">
+          <div class="icon">✦</div>
+          <h3>Scenes</h3>
+          <p>Satu tombol mengirim banyak perintah endpoint sekaligus, misalnya “Pulang” atau “Malam”.</p>
+        </div>
+        <div class="card">
+          <div class="icon">◷</div>
+          <h3>Schedules</h3>
+          <p>Jalankan scene pada jam lokal dan hari tertentu. Bisa dijeda tanpa menghapus.</p>
+        </div>
+        <div class="card">
+          <div class="icon">▤</div>
+          <h3>History lokal</h3>
+          <p>SQLite menyimpan state dan event; retensi 7 hari atau 50.000 baris.</p>
+        </div>
+      </div>
+
+      <h3>Batas sumber daya</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Batas</th><th>Nilai</th><th>Catatan</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Client MQTT</td><td><strong>16</strong></td><td>Target perangkat ±10 node</td></tr>
+            <tr><td>Paket MQTT</td><td><strong>8 KiB</strong></td><td>Paket lebih besar ditolak</td></tr>
+            <tr><td>Buffer per koneksi</td><td><strong>32 KiB</strong></td><td>Mencegah memory growth</td></tr>
+            <tr><td>Retained topic</td><td><strong>256</strong></td><td>Topik tertua dievict</td></tr>
+            <tr><td>Subscription</td><td><strong>32 / client</strong></td><td>Filter di luar prefix ditolak</td></tr>
+            <tr><td>History</td><td><strong>7 hari / 50.000</strong></td><td>Dipangkas oleh satu task berkala</td></tr>
+            <tr><td>Keep-alive timer</td><td><strong>1 global</strong></td><td>Bukan satu timer per node</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout ok">
+        <strong>Desain memori</strong>
+        <p>
+          Hanya state terbaru per endpoint yang disimpan di RAM. Riwayat masuk SQLite.
+          Satu koneksi per node, bukan per endpoint. Ini menjaga tambahan memori broker
+          tetap kecil untuk ≤10 node.
+        </p>
+      </div>
+    </section>
+
+    <section id="topik">
+      <p class="kicker">03 — Kontrak data</p>
+      <h2>Topik &amp; payload</h2>
+      <p class="lead">
+        Semua topik memakai prefix <code>nexora/</code>. Ganti
+        <code>&lt;nodeID&gt;</code> dengan Client ID yang Anda buat di Home.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Topik</th><th>Arah</th><th>Isi</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>nexora/&lt;nodeID&gt;/availability</code></td>
+              <td>Node → broker</td>
+              <td><code>online</code> / <code>offline</code>, retained. <code>offline</code> biasanya dikirim sebagai LWT.</td>
+            </tr>
+            <tr>
+              <td><code>nexora/&lt;nodeID&gt;/&lt;endpoint&gt;/state</code></td>
+              <td>Node → broker</td>
+              <td>State terbaru. Retained agar UI langsung tahu nilai setelah app dibuka.</td>
+            </tr>
+            <tr>
+              <td><code>nexora/&lt;nodeID&gt;/&lt;endpoint&gt;/set</code></td>
+              <td>Broker → node</td>
+              <td>Perintah dari UI, berisi JSON <code>id</code>, <code>value</code>, <code>expires_at</code>.</td>
+            </tr>
+            <tr>
+              <td><code>nexora/&lt;nodeID&gt;/ack</code></td>
+              <td>Node → broker</td>
+              <td>Opsional, JSON <code>{"id":"..."}</code> setelah perintah diterapkan.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Format state</h3>
+      <p>
+        Payload state boleh berupa nilai sederhana atau JSON dengan kunci
+        <code>value</code>. Nexora menentukan tipe endpoint dari nilai dan nama kunci.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Contoh payload</th><th>Tipe endpoint</th><th>Di UI</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>true</code> / <code>false</code> / <code>on</code> / <code>off</code></td><td>Toggle</td><td>Switch</td></tr>
+            <tr><td><code>3</code> atau <code>{"value":3}</code>, kunci <code>fan/speed</code></td><td>Number</td><td>Stepper</td></tr>
+            <tr><td><code>23.5</code>, kunci mengandung <code>temp</code>, <code>humidity</code>, <code>sensor</code>, <code>power</code>, <code>voltage</code>, <code>lux</code></td><td>Sensor</td><td>Read-only</td></tr>
+            <tr><td><code>auto</code> atau <code>{"value":"auto"}</code></td><td>Text</td><td>Read-only</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Format command dan ack</h3>
+      <p>
+        Saat Anda menekan toggle atau stepper, Nexora mengirim perintah dengan masa
+        berlaku sekitar 10 detik. Firmware wajib memeriksa <code>expires_at</code>,
+        memvalidasi nilai, menerapkan aksi, lalu publish state dan ack.
+      </p>
+
+      <div class="code">
+        <div class="code-head">
+          <span class="file">payload command &amp; ack</span>
+          <button class="copy" type="button" data-copy>Salin</button>
+        </div>
+        <pre><code data-src="payload-code"></code></pre>
+      </div>
+      <script type="text/plain" id="payload-code">
+Perintah dari Nexora ke nexora/esp32-kamar/light/set:
+{"id":"3F2A5C1E-7B4D-4A7E-9C2B-1D8E6F0A9B3C","value":true,"expires_at":1760000010.25}
+
+Ack dari node ke nexora/esp32-kamar/ack:
+{"id":"3F2A5C1E-7B4D-4A7E-9C2B-1D8E6F0A9B3C"}
+      </script>
+
+      <div class="callout warn">
+        <strong>Aturan penting</strong>
+        <ul>
+          <li>Username MQTT = <code>nodeID</code> = prefix topik. Jangan berbeda.</li>
+          <li>Node tidak boleh publish ke prefix node lain; broker akan menutup sesi.</li>
+          <li>Gunakan <code>retain = true</code> untuk <code>state</code> dan <code>availability</code>.</li>
+          <li>Jangan pernah menganggap perintah pasti valid. Cek tipe, rentang, dan waktu kedaluwarsa.</li>
+          <li>UI Home saat ini hanya menampilkan nilai, belum menampilkan status ack. Ack tetap dicatat di SQLite.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="xcode">
+      <p class="kicker">04 — macOS + Xcode</p>
+      <h2>Setup aplikasi di Mac</h2>
+      <p class="lead">
+        Bagian ini menjalankan Nexora dari source, mengaktifkan broker, dan menyiapkan
+        alamat yang akan dipakai perangkat.
+      </p>
+
+      <h3>Prasyarat</h3>
+      <ul class="clean">
+        <li>macOS 14 (Sonoma) atau lebih baru.</li>
+        <li>Xcode lengkap dari App Store, bukan hanya Command Line Tools.</li>
+        <li>Mac dan perangkat berada di LAN yang sama.</li>
+        <li>Port <code>8883</code> tidak dipakai aplikasi lain.</li>
+        <li>Izin firewall untuk menerima koneksi masuk.</li>
+      </ul>
+
+      <ol class="steps">
+        <li>
+          <h3>Buka proyek</h3>
+          <p>
+            Buka <code>Nexora.xcodeproj</code> di Xcode. Pilih scheme
+            <strong>Nexora</strong> dan destination <strong>My Mac</strong>.
+          </p>
+        </li>
+        <li>
+          <h3>Build dan jalankan</h3>
+          <p>
+            Tekan <span class="kbd">⌘</span> + <span class="kbd">R</span>. Jika memakai
+            terminal, jalankan:
+          </p>
+          <div class="code">
+            <div class="code-head">
+              <span class="file">Terminal</span>
+              <button class="copy" type="button" data-copy>Salin</button>
+            </div>
+            <pre><code data-src="build-code"></code></pre>
+          </div>
+          <script type="text/plain" id="build-code">
+cd /path/ke/Nexora
+DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
+  xcodebuild -project Nexora.xcodeproj -scheme Nexora \
+  -configuration Debug -destination 'platform=macOS' build
+          </script>
+        </li>
+        <li>
+          <h3>Aktifkan broker</h3>
+          <p>
+            Buka <strong>Settings → Home MQTT Broker</strong>, nyalakan
+            <strong>Enable MQTT Broker</strong>. Pastikan status menjadi
+            <strong>Running</strong> dan port <code>8883</code>. Setujui prompt firewall
+            macOS jika muncul.
+          </p>
+          <div class="callout">
+            <strong>Listening scope harus LAN</strong>
+            <p>
+              MQTT memakai setelan <em>Listening scope</em> dari LAN Server. Jika
+              dipilih <em>Loopback only</em>, ESP32 tidak akan bisa terhubung. Pilih
+              <em>LAN</em> (atau setara) untuk perangkat di jaringan rumah.
+            </p>
+          </div>
+        </li>
+        <li>
+          <h3>Catat alamat Mac</h3>
+          <p>
+            Perangkat harus memakai IP LAN Mac, bukan <code>localhost</code>. Lihat
+            <strong>Settings → LAN Server → Endpoint</strong>, atau jalankan:
+          </p>
+          <div class="code">
+            <div class="code-head">
+              <span class="file">Terminal</span>
+              <button class="copy" type="button" data-copy>Salin</button>
+            </div>
+            <pre><code data-src="ip-code"></code></pre>
+          </div>
+          <script type="text/plain" id="ip-code">
+ipconfig getifaddr en0
+# Jika Mac memakai Ethernet, coba en1 atau en0 sesuai port aktif.
+          </script>
+          <p>
+            Disarankan memberi <em>DHCP reservation</em> untuk Mac di router agar IP-nya
+            tidak berubah. Sertifikat TLS memuat IP saat dibuat; jika IP berubah, lihat
+            bagian troubleshooting.
+          </p>
+        </li>
+        <li>
+          <h3>Salin sertifikat TLS</h3>
+          <p>
+            Broker MQTT memakai identitas TLS yang sama dengan LAN server. Buka
+            <strong>Settings → LAN Server</strong>, klik
+            <strong>Copy Certificate (PEM)</strong> dan
+            <strong>Copy Fingerprint</strong>. Simpan PEM untuk firmware.
+          </p>
+          <div class="callout">
+            <strong>Jika LAN Server sedang nonaktif</strong>
+            <p>
+              Aktifkan LAN Server sementara hanya untuk menyalin sertifikat, lalu
+              matikan kembali. Identitas TLS tetap sama dan dipakai oleh broker MQTT.
+            </p>
+          </div>
+        </li>
+        <li>
+          <h3>Biarkan aplikasi berjalan</h3>
+          <p>
+            Broker hidup selama aplikasi berjalan. Jika Nexora ditutup, node akan
+            terputus dan mencoba reconnect. UI Home akan menampilkan status broker dan
+            jumlah client yang terhubung.
+          </p>
+        </li>
+      </ol>
+
+      <div class="callout">
+        <strong>Menambah file Swift baru</strong>
+        <p>
+          Proyek ini memakai folder tersinkron Xcode. Cukup letakkan file baru di bawah
+          <code>Nexora/</code> atau <code>NexoraTests/</code>; tidak perlu drag ke
+          Project Navigator atau mengedit <code>project.pbxproj</code> secara manual.
+        </p>
+      </div>
+    </section>
+
+    <section id="node">
+      <p class="kicker">05 — Registrasi</p>
+      <h2>Tambah node di Nexora</h2>
+      <p class="lead">
+        Setiap perangkat memerlukan Client ID dan token unik. Token hanya ditampilkan
+        sekali; Nexora menyimpan hash-nya.
+      </p>
+
+      <ol class="steps">
+        <li>
+          <h3>Buka Home</h3>
+          <p>Pilih <strong>Home</strong> di sidebar, lalu klik <strong>Add Node</strong>.</p>
+        </li>
+        <li>
+          <h3>Isi nama dan Client ID</h3>
+          <p>
+            Contoh nama: <em>Kamar</em>. Contoh Client ID: <code>esp32-kamar</code>.
+            Client ID harus huruf kecil, angka, tanda hubung, atau garis bawah
+            (<code>a-z 0-9 - _</code>), maksimal 64 karakter. Client ID ini menjadi
+            username MQTT dan prefix topik.
+          </p>
+        </li>
+        <li>
+          <h3>Salin token</h3>
+          <p>
+            Setelah klik <strong>Create</strong>, token muncul satu kali. Salin sekarang.
+            Jika hilang, hapus node dan buat ulang; token lama tidak bisa dipulihkan.
+          </p>
+          <div class="callout danger">
+            <strong>Token = password perangkat</strong>
+            <p>
+              Jangan commit token ke repository, jangan kirim lewat chat, dan jangan
+              pakai token yang sama untuk dua node. Untuk produksi, simpan di NVS
+              ESP32 atau file secrets yang tidak ikut di-commit.
+            </p>
+          </div>
+        </li>
+        <li>
+          <h3>Hapus node = revoke</h3>
+          <p>
+            Tombol hapus langsung memutus sesi node yang sedang aktif dan menghapus
+            kredensialnya. Perangkat harus diprovision ulang untuk bisa masuk lagi.
+          </p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="otomasi">
+      <p class="kicker">05b — Otomasi</p>
+      <h2>Rooms, scenes, schedules, dan PWA Home</h2>
+      <p class="lead">
+        Phase 9B menambahkan pengelompokan ruang, scene multi-endpoint, jadwal
+        mingguan, dan tab Home di browser LAN. Semua data tetap di SQLite lokal
+        pada Mac.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>1. Rooms / zones</h3>
+          <p>
+            Buka menu <strong>Add → New Room</strong>, beri nama (misalnya
+            <em>Kamar</em>), lalu pilih ruang dari menu pada kartu node. Filter chip
+            di atas daftar node mempersempit tampilan. Menghapus ruang hanya
+            melepas node dari ruang tersebut; node dan tokennya tidak dihapus.
+          </p>
+        </div>
+        <div class="card">
+          <h3>2. Scenes</h3>
+          <p>
+            Buka <strong>Add → New Scene</strong>, pilih nama dan ikon, lalu
+            tambahkan satu atau lebih endpoint yang writable beserta nilai
+            targetnya. Tombol <strong>Run</strong> mengirim semua perintah scene
+            sekaligus. Scene bersifat <em>fire-and-forget</em>; nilai di UI
+            dikoreksi oleh pesan <code>/state</code> berikutnya.
+          </p>
+        </div>
+        <div class="card">
+          <h3>3. Schedules</h3>
+          <p>
+            Buka <strong>Add → New Schedule</strong>, pilih scene, jam, dan hari.
+            Scheduler lokal memeriksa setiap 20 detik dan hanya menjalankan sekali
+            per menit. Schedule berjalan selama Nexora terbuka; run yang terlewat
+            saat app tertutup tidak dikejar. Gunakan toggle untuk menjeda.
+          </p>
+        </div>
+        <div class="card">
+          <h3>4. PWA Home</h3>
+          <p>
+            Pair perangkat dari browser LAN, lalu buka tab <strong>Home</strong>.
+            Kapabilitas <code>homeRead</code> menampilkan ruang, node, state,
+            scene, dan schedule. Kapabilitas <code>homeControl</code> diperlukan
+            untuk toggle, stepper angka, dan menjalankan scene. Keduanya sensitif
+            dan harus diberikan manual di modul <strong>Devices</strong> di sidebar Mac.
+          </p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>Urutan yang disarankan</strong>
+        <p>
+          Tambah node → buat ruang dan assign node → tunggu endpoint muncul dari
+          pesan <code>/state</code> → buat scene dari endpoint tersebut → baru
+          buat schedule. Scene tidak bisa dibuat tanpa endpoint writable, dan
+          schedule membutuhkan minimal satu scene.
+        </p>
+      </div>
+
+      <div class="callout warn">
+        <strong>Schedule bukan pengganti fail-safe</strong>
+        <p>
+          Schedule hanya mengirim perintah MQTT. Firmware tetap harus memiliki
+          default aman saat boot atau kehilangan broker, batas waktu perintah
+          (<code>expires_at</code>), dan override fisik untuk beban mains.
+        </p>
+      </div>
+    </section>
+
+    <section id="clipboard-pwa">
+      <p class="kicker">05c — Clipboard</p>
+      <h2>Riwayat Clip di browser LAN</h2>
+      <p class="lead">
+        Phase 8B menghadirkan tab <strong>Clipboard</strong> di PWA. Tab ini
+        bersifat read-only, hanya muncul untuk perangkat yang dipasangkan dengan
+        kapabilitas <code>clipboard</code>, dan tidak pernah membuka isi
+        clipboard ke internet.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>1. Beri kapabilitas</h3>
+          <p>
+            Buka modul <strong>Devices</strong> di app Mac, pilih perangkat yang
+            sudah dipasangkan, lalu aktifkan <strong>Clipboard</strong>. Kapabilitas
+            ini sensitif dan harus diberikan manual. Perangkat tanpa izin ini akan
+            menerima <code>403</code> pada semua route clipboard.
+          </p>
+        </div>
+        <div class="card">
+          <h3>2. Buka tab Clipboard</h3>
+          <p>
+            Muat ulang PWA di browser perangkat, lalu pilih tab
+            <strong>Clipboard</strong>. Daftar menampilkan pratinjau 500 karakter,
+            sumber aplikasi, waktu, dan tanda pinned. Gunakan kolom pencarian untuk
+            menyaring riwayat.
+          </p>
+        </div>
+        <div class="card">
+          <h3>3. Baca dan salin</h3>
+          <p>
+            Ketuk satu item untuk melihat teks lengkapnya (dibatasi 200.000
+            karakter per item). Tombol <strong>Copy to this device</strong>
+            menyalin teks ke clipboard browser; bila browser memblokir akses,
+            pilih teks secara manual.
+          </p>
+        </div>
+        <div class="card">
+          <h3>4. Kirim ke Mac</h3>
+          <p>
+            Tombol <strong>Send to Mac clipboard</strong> menulis item yang sudah
+            ada ke clipboard Mac melalui <code>POST /api/v1/clip/copy</code>.
+            Nexora menandai perubahan itu agar tidak tercatat sebagai duplikat.
+            Browser tidak bisa membuat entri riwayat baru atau mengunggah gambar.
+          </p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>Batas keamanan</strong>
+        <p>
+          Endpoint yang tersedia hanya <code>GET /api/v1/clip/items</code>,
+          <code>GET /api/v1/clip/items/{id}</code>, dan
+          <code>POST /api/v1/clip/copy</code>. RTF tidak pernah dikirim ke browser.
+          Item gambar hanya menampilkan placeholder; file aslinya tetap di Mac.
+          Setiap permintaan dicatat di audit LAN berisi nama perangkat dan hasil,
+          tanpa isi clipboard.
+        </p>
+      </div>
+
+      <div class="callout warn">
+        <strong>Clipboard bukan tempat rahasia</strong>
+        <p>
+          Password manager biasanya menandai konten sensitif agar tidak
+          ditangkap, tetapi jangan mengandalkannya. Jangan menyalin kata sandi,
+          token, atau data pribadi ke riwayat bila perangkat lain memiliki
+          kapabilitas clipboard. Cabut kapabilitas atau hapus riwayat dari app Mac
+          bila perangkat hilang.
+        </p>
+      </div>
+    </section>
+
+    <section id="display">
+      <p class="kicker">05d — Display</p>
+      <h2>Display &amp; night filter</h2>
+      <p class="lead">
+        Nexora bisa mengganti resolusi monitor, memberi filter hangat, menurunkan
+        white point, dan meredupkan layar tanpa aplikasi tambahan. Semuanya
+        memakai API publik macOS, berjalan di dalam sandbox, dan tidak menambah
+        window apa pun di atas layar.
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon">▭</div>
+          <h3>Preset resolusi 4K</h3>
+          <p>3840 × 2160, 3360 × 1890, 3008 × 1692, 2560 × 1440, dan 2304 × 1296.
+          Preset dicocokkan dengan mode yang benar-benar dilaporkan monitor; varian
+          HiDPI dipilih otomatis dan preset yang tidak tersedia tidak dipaksakan.</p>
+        </div>
+        <div class="card">
+          <div class="icon">◐</div>
+          <h3>Night filter</h3>
+          <p>Merah tetap, hijau turun hingga 18%, biru hingga 45%. Di window utama ada slider 0–100% dan tombol opsi 10% sampai 100% (langkah 10%). Level dan status on/off tersimpan
+          dan dipulihkan saat app dibuka lagi.</p>
+        </div>
+        <div class="card">
+          <div class="icon">☀</div>
+          <h3>Reduce white point</h3>
+          <p>Semua kanal diturunkan bersamaan sampai 80%, seperti kontrol iOS,
+          dengan tombol opsi 10% sampai 100% di window utama.
+          Putih tidak lagi menyilaukan, hue tidak bergeser, dan hitam tetap hitam.
+          Kontrol ini sekaligus jadi peredup layar untuk ruangan gelap, jadi tidak
+          ada slider kedua yang hasilnya sama.</p>
+        </div>
+        <div class="card">
+          <div class="icon">⌘</div>
+          <h3>Panel menu bar</h3>
+          <p>Klik ikon layar di menu bar untuk membuka panel cepat: resolusi aktif,
+          daftar preset, slider night filter, slider reduce white point, dan Reset —
+          tanpa membuka window utama. Tombol opsi 10%–100% sengaja hanya ada di
+          window Display agar panel tetap ringkas. Ikon tetap tersedia setelah
+          window ditutup.</p>
+        </div>
+        <div class="card">
+          <div class="icon">≈</div>
+          <h3>Hemat memori</h3>
+          <p>Warmth dan reduce white point memakai satu tabel gamma yang sama
+          (~12 KB per layar) — bukan overlay. Tidak menghalangi klik, tidak
+          ikut terekam di screenshot, dan dipulihkan saat app ditutup.</p>
+        </div>
+      </div>
+
+      <h3>Yang perlu diketahui</h3>
+      <ul>
+        <li>Konten HDR/EDR tidak terpengaruh gamma, dan filter menumpuk di atas Night Shift.</li>
+        <li>Peredupan berbasis gamma menurunkan kontras. Overlay hitam bisa meredupkan video HDR, tetapi butuh sekitar 32 MB surface GPU per layar 4K dan ikut terlihat di screenshot — karena itu tidak dipakai.</li>
+        <li>Reduce white point dan warmth dikalikan, jadi menaikkan keduanya sekaligus membuat layar cepat gelap. Gunakan <em>Reset Filters</em> untuk kembali normal.</li>
+        <li>Setelah wake atau ganti resolusi, filter dipasang ulang otomatis.</li>
+        <li>Kalau app berhenti mendadak, warna layar bisa tetap hangat sampai resolusi diganti atau sesi login diulang — sama seperti aplikasi filter layar lainnya.</li>
+        <li>Ganti resolusi hanya menyentuh layar yang dipilih di tab Display; layar internal tidak ikut berubah.</li>
+        <li>Menutup window utama tidak lagi menutup Nexora, supaya panel menu bar tetap bisa dipakai. Keluar lewat <kbd>Cmd</kbd>+<kbd>Q</kbd>, menu aplikasi, atau tombol <em>Quit</em> di panel.</li>
+        <li>Panel menu bar memakai state yang sama dengan sidebar, jadi tidak ada tabel gamma kedua dan tidak ada polling tambahan.</li>
+        <li>Panel menu bar hanya menampilkan slider; tombol opsi 10%–100% tetap ada di window Display utama.</li>
+        <li>Tidak ada entitlement tambahan, private framework, atau helper tool.</li>
+      </ul>
+    </section>
+
+    <section id="modul-toggle">
+      <p class="kicker">05e — Modul</p>
+      <h2>Menyalakan dan mematikan modul</h2>
+      <p class="lead">
+        Kalau ada fitur yang tidak sedang dipakai, matikan saja. Modul yang mati
+        tidak diinisialisasi, jadi tidak ada service, timer, listener jaringan,
+        atau memori yang tetap jalan di belakang.
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon">◻︎</div>
+          <h3>Settings → Modules</h3>
+          <p>Setiap modul fitur punya switch sendiri: Clip, Files, Notes, Devices,
+          Home, AI, Display, dan Stock. Overview tetap aktif karena menampilkan
+          kesehatan aplikasi secara keseluruhan.</p>
+        </div>
+        <div class="card">
+          <div class="icon">↻</div>
+          <h3>Berlaku setelah restart</h3>
+          <p>Perubahan disimpan saat switch digeser, tetapi baru berlaku ketika
+          Nexora dibuka ulang. Keluar dengan <kbd>Cmd</kbd>+<kbd>Q</kbd>, lalu buka
+          <code>/Applications/Nexora.app</code> lagi. Ini disengaja supaya sidebar
+          dan service yang berjalan tidak pernah berbeda pendapat.</p>
+        </div>
+        <div class="card">
+          <div class="icon">⌘</div>
+          <h3>Efek samping yang wajar</h3>
+          <p>Display yang dimatikan ikut menyembunyikan ikon panel di menu bar.
+          LAN pairing membutuhkan modul Devices, dan broker MQTT membutuhkan
+          modul Home. Data yang sudah ada tidak dihapus saat modul dimatikan.</p>
+        </div>
+      </div>
+
+      <h3>Langkah singkat</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Langkah</th><th>Yang dilakukan</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Buka <strong>Settings</strong> di sidebar, lalu bagian <strong>Modules</strong>.</td></tr>
+            <tr><td>2</td><td>Matikan modul yang tidak dipakai. Biarkan Display menyala kalau panel menu bar masih ingin dipakai.</td></tr>
+            <tr><td>3</td><td><kbd>Cmd</kbd>+<kbd>Q</kbd>, lalu buka Nexora lagi. Modul yang mati tidak muncul di sidebar dan tidak memakai memori.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <strong>Kenapa harus restart?</strong>
+        <p>
+          Service modul memegang koneksi, cache, dan observer. Menghentikannya di
+          tengah jalan jauh lebih berisiko daripada memulai proses baru tanpa
+          modul tersebut. Snapshot saat launch membuat perilaku ini sederhana dan
+          dapat diprediksi.
+        </p>
+      </div>
+    </section>
+
+    <section id="stock">
+      <p class="kicker">05f — Stock</p>
+      <h2>Stock &amp; watchlist</h2>
+      <p class="lead">
+        Modul Stock menampilkan harga dan chart dari Yahoo Finance untuk watchlist
+        yang Anda tentukan sendiri. Datanya informatif: tidak ada posisi, order,
+        atau rekomendasi. Tidak perlu API key dan tidak ada akun yang dikirim.
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon">↗</div>
+          <h3>Dua belas portofolio + 4 gabungan</h3>
+          <p>US Income, Platform, AI &amp; Semiconductor, Defensive, Real Economy,
+          Capital Engine, Binance Stocks, Bitget Stocks, IBKR, IHSG Core, IHSG
+          Watchlist, dan Crypto. Di atasnya ada <strong>All US</strong>,
+          <strong>All IHSG</strong>, <strong>All Crypto</strong>, dan
+          <strong>All Overall</strong> yang menggabungkan semuanya otomatis.</p>
+        </div>
+        <div class="card">
+          <div class="icon">≈</div>
+          <h3>Harga &amp; sparkline</h3>
+          <p>Tiap baris menampilkan harga terakhir, perubahan persen, dan
+          sparkline. Tombol <strong>1D / 1M / 6M / YTD / 1Y</strong> mengganti
+          jendela sparkline: 1D memakai interval 5 menit untuk pergerakan hari
+          ini, sedangkan 1M, 6M, YTD, dan 1Y memakai penutupan harian. Klik baris
+          untuk chart dengan sumbu dan nilai tertinggi/terendah periode; chart
+          yang terbuka mengikuti jendela sparkline yang sedang dipilih. Tombol
+          <strong>List / Grid</strong> mengubah daftar menjadi tiga kartu per baris
+          supaya watchlist besar lebih cepat terlihat.</p>
+        </div>
+        <div class="card">
+          <div class="icon">⌁</div>
+          <h3>Hemat dan sopan</h3>
+          <p>Maksimal empat request berjalan bersamaan, cache lima menit di memori,
+          dan tombol Refresh manual. Simbol yang gagal tetap tampil sebagai
+          <em>Failed</em> supaya satu ticker bermasalah tidak mengosongkan daftar.</p>
+        </div>
+      </div>
+
+      <h3>Konvensi simbol</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Pasar</th><th>Format</th><th>Contoh</th></tr></thead>
+          <tbody>
+            <tr><td>US</td><td><code>TICKER</code></td><td><code>AAPL</code>, <code>SCHD</code></td></tr>
+            <tr><td>Indonesia</td><td><code>TICKER.JK</code></td><td><code>BBCA.JK</code></td></tr>
+            <tr><td>Crypto</td><td><code>TICKER-USD</code></td><td><code>BTC-USD</code></td></tr>
+            <tr><td>London</td><td><code>TICKER.L</code></td><td><code>VUAA.L</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Watchlist gabungan</h3>
+      <p>
+        Empat pilihan teratas di picker bukan isi file, melainkan gabungan yang
+        dihitung saat dibuka:
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Pilihan</th><th>Isi</th><th>Contoh</th></tr></thead>
+          <tbody>
+            <tr><td><strong>All US</strong></td><td>Semua ticker tanpa suffix non-US (50)</td><td><code>AAPL</code>, <code>SMH</code></td></tr>
+            <tr><td><strong>All IHSG</strong></td><td>Semua ticker berakhiran <code>.JK</code> (41)</td><td><code>BBCA.JK</code></td></tr>
+            <tr><td><strong>All Crypto</strong></td><td>Semua ticker berakhiran <code>-USD</code> (13)</td><td><code>BTC-USD</code></td></tr>
+            <tr><td><strong>All Overall</strong></td><td>Semua ticker dari semua portofolio, sekali saja (109)</td><td>termasuk <code>VUAA.L</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li>Gabungan tidak pernah ditulis ke <code>stock-watchlists.json</code>; edit portofolio asalnya dan gabungan ikut berubah.</li>
+        <li>Duplikat antar portofolio otomatis dibuang, jadi All Overall tidak memuat ticker yang sama dua kali.</li>
+        <li>Pilihan gabungan diingat seperti watchlist biasa, termasuk setelah Nexora dibuka ulang.</li>
+        <li>Ticker yang tidak ada di Yahoo tetap tampil sebagai <em>Failed</em> dan tidak menghalangi ticker lain.</li>
+      </ul>
+
+      <h3>Mengubah watchlist</h3>
+      <p>
+        Watchlist disimpan di
+        <code>~/Library/Containers/com.nexora.app/Data/Library/Application Support/Nexora/stock-watchlists.json</code>.
+        Klik <strong>Reveal</strong> di bawah daftar untuk membuka file itu di
+        Finder, edit dengan editor teks, lalu klik <strong>Reload</strong>. Contoh
+        bentuk yang diterima:
+      </p>
+      <pre><code>{
+  "order": ["MY_LIST"],
+  "names": { "MY_LIST": "Watchlist Saya" },
+  "portfolios": {
+    "MY_LIST": ["AAPL", "BBCA.JK", "BTC-USD"]
+  }
+}</code></pre>
+      <ul>
+        <li>Simbol dirapikan otomatis: huruf besar, duplikat dibuang, dan karakter aneh ditolak.</li>
+        <li>Portofolio kosong diabaikan. Portofolio baru yang tidak ada di <code>order</code> tetap muncul di urutan alfabet.</li>
+        <li>File rusak tidak membuat app berhenti: modul memakai daftar default dan menampilkan pesan error.</li>
+      </ul>
+
+      <h3>Stock di browser LAN</h3>
+      <p>
+        Perangkat yang sudah dipasangkan bisa membuka tab <strong>Stock</strong>
+        di PWA. Tab ini read-only dan hanya muncul bila kapabilitas
+        <code>stock</code> diberikan di modul Devices. Browser bisa memilih
+        watchlist (termasuk empat gabungan), mengganti rentang
+        <strong>1D / 1M / 6M / YTD / 1Y</strong>, dan mengetuk simbol untuk chart
+        SVG. Tidak ada tombol untuk mengubah watchlist atau mengirim order.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Route</th><th>Isi</th><th>Batas</th></tr></thead>
+          <tbody>
+            <tr><td><code>GET /api/v1/stock</code></td><td>Daftar watchlist plus satu halaman quote untuk <code>watchlist</code> dan <code>range</code></td><td>120 simbol per halaman; <code>truncated</code> bila lebih</td></tr>
+            <tr><td><code>GET /api/v1/stock/chart</code></td><td>Titik penutupan untuk satu <code>symbol</code> dan <code>range</code></td><td>400 titik terakhir</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li>Kedua route memerlukan kapabilitas <code>stock</code>, mencatat nama perangkat dan hasil di audit LAN, dan tidak pernah menulis ke file watchlist.</li>
+        <li>Quote memakai cache lima menit yang sama dengan app Mac; membuka tab Stock tidak mengubah pilihan portofolio, baris yang terlihat, atau chart yang sedang terbuka di Mac.</li>
+        <li>Simbol tanpa data tetap tampil dengan keterangan error, bukan harga palsu. Rentang 1D memakai interval 5 menit; 1M/6M/YTD/1Y memakai penutupan harian.</li>
+      </ul>
+      <div class="callout warn">
+        <strong>Data pasar tetap informatif</strong>
+        <p>Tab Stock di browser bukan portofolio dan bukan alat trading. Jangan
+        memakai tampilan ini untuk order otomatis atau keputusan tanpa verifikasi.</p>
+      </div>
+
+      <h3>Batasan yang perlu diketahui</h3>
+      <ul>
+        <li>Yahoo Finance di sini adalah endpoint publik tanpa API key. Kalau Yahoo mengubah atau membatasi endpoint, modul bisa berhenti mengambil data sampai diperbarui.</li>
+        <li>Belum ada UI dividen, valuasi portofolio, atau APR crypto. Jangan menganggap data yang tidak ada sebagai nol.</li>
+        <li>Watchlist bukan kepemilikan. Modul ini tidak menghitung untung/rugi posisi dan tidak pernah mengirim order.</li>
+        <li>Yang dikirim ke Yahoo hanya simbol ticker. Tidak ada nama, akun, atau isi clipboard.</li>
+        <li>Tampilan mengikuti locale Mac (pemisah desimal bisa koma atau titik).</li>
+        <li>Mode Grid hanya mengubah tata letak: sparkline tetap memakai path ringan, bukan chart penuh per ticker. Klik kartu untuk membuka chart detail.</li>
+        <li>Sparkline 1D memakai candle 5 menit dari sesi terakhir (maksimal 60 titik), sedangkan 1M, 6M, YTD, dan 1Y memakai penutupan harian penuh. Tiap rentang di-cache terpisah lima menit, jadi berpindah rentang tidak selalu memicu request baru. Pilihan ini tidak disimpan setelah app ditutup.</li>
+      </ul>
+    </section>
+
+    <section id="firmware">
+      <p class="kicker">06 — Manual code</p>
+      <h2>Kode ESP32 langkah demi langkah</h2>
+      <p class="lead">
+        Contoh ini menghubungkan satu ESP32 dengan satu relay, satu kipas virtual
+        (nilai 0–3), dan satu sensor demo. Ganti bagian perangkat dengan hardware Anda
+        setelah alur MQTT terbukti bekerja.
+      </p>
+
+      <h3>Yang dibutuhkan</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Komponen</th><th>Contoh</th><th>Fungsi</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Board</td><td>ESP32 Dev Module / WROOM</td><td>WiFi + TLS + MQTT</td></tr>
+            <tr><td>Relay</td><td>Modul relay opto-isolated</td><td>Kontrol lampu low-voltage atau kontaktor</td></tr>
+            <tr><td>Sensor demo</td><td>Potensiometer 10k</td><td>Menghasilkan nilai 0–100 read-only</td></tr>
+            <tr><td>Catu daya</td><td>5 V sesuai board</td><td>Jangan memberi 5 V ke pin ADC</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Wiring contoh</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Dari</th><th>Ke</th><th>Catatan</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Relay VCC</td><td>5 V</td><td>Sesuai modul; sebagian menerima 3.3 V</td></tr>
+            <tr><td>Relay GND</td><td>GND</td><td>Ground harus sama dengan ESP32</td></tr>
+            <tr><td>Relay IN</td><td>GPIO 26</td><td>Banyak modul aktif-low; lihat kode</td></tr>
+            <tr><td>Potensiometer ujung</td><td>3.3 V dan GND</td><td>Jangan 5 V</td></tr>
+            <tr><td>Potensiometer wiper</td><td>GPIO 34</td><td>ADC1, input-only</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout danger">
+        <strong>Jangan menghubungkan GPIO langsung ke listrik 220 V</strong>
+        <p>
+          Untuk beban mains wajib memakai relay/SSR bersertifikat, opto-isolasi, fuse,
+          earth, enclosure, dan sakelar override fisik. Contoh kode ini hanya
+          mengasumsikan sisi kontrol low-voltage. Pekerjaan mains harus dilakukan oleh
+          teknisi listrik yang kompeten.
+        </p>
+      </div>
+
+      <h3>Persiapan Arduino IDE di macOS</h3>
+      <ol class="steps">
+        <li>
+          <h3>Pasang Arduino IDE 2.x</h3>
+          <p>Unduh dari situs Arduino, lalu buka <strong>Boards Manager</strong>.</p>
+        </li>
+        <li>
+          <h3>Pasang board ESP32</h3>
+          <p>
+            Cari <code>esp32</code> oleh Espressif Systems dan pasang. Setelah itu pilih
+            board <strong>ESP32 Dev Module</strong> dan port serial yang muncul.
+          </p>
+        </li>
+        <li>
+          <h3>Pasang library MQTT</h3>
+          <p>
+            Buka <strong>Library Manager</strong>, cari <strong>PubSubClient</strong> oleh
+            Nick O'Leary, lalu pasang. Sketch ini tidak memerlukan library JSON
+            tambahan.
+          </p>
+        </li>
+        <li>
+          <h3>Buat sketch dan tempel kode</h3>
+          <p>
+            Buat sketch baru bernama <code>esp32_kamar</code>, lalu tempel kode di bawah.
+            Ganti WiFi, IP Mac, Client ID, token, dan PEM.
+          </p>
+        </li>
+      </ol>
+
+      <div class="code">
+        <div class="code-head">
+          <span class="file">esp32_kamar.ino</span>
+          <button class="copy" type="button" data-copy>Salin</button>
+        </div>
+        <pre><code data-src="esp32-code"></code></pre>
+      </div>
+      <script type="text/plain" id="esp32-code">
+/*
+ * Nexora Home — node ESP32 minimal
+ * ---------------------------------
+ * Fitur:
+ *  - MQTT over TLS (port 8883)
+ *  - LWT availability online/offline
+ *  - state retained untuk light, fan/speed, dan sensor/level
+ *  - command JSON dari Nexora: id, value, expires_at
+ *  - ack setelah perintah diterapkan
+ *
+ * Ganti nilai di bagian 1 dan 2 sebelum upload.
+ */
+
+#include <WiFi.h>
+#include <WiFiClientSecure.h>
+#include <PubSubClient.h>
+#include <ctype.h>
+#include <math.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+// ============================================================
+// 1. KONFIGURASI — GANTI SEMUA NILAI DI BAWAH
+// ============================================================
+const char* WIFI_SSID     = "NAMA_WIFI";
+const char* WIFI_PASSWORD = "PASSWORD_WIFI";
+
+const char* MQTT_HOST = "192.168.1.10";      // IP LAN Mac mini
+const uint16_t MQTT_PORT = 8883;             // samakan dengan Settings
+
+const char* NODE_ID    = "esp32-kamar";      // Client ID di Nexora
+const char* NODE_TOKEN = "nxr_GANTI_TOKEN";  // token sekali tampil
+
+// Settings -> LAN Server -> Copy Certificate (PEM)
+const char ROOT_CA[] = R"EOF(
+-----BEGIN CERTIFICATE-----
+GANTI_DENGAN_SERTIFIKAT_DARI_NEXORA
+-----END CERTIFICATE-----
+)EOF";
+
+// true HANYA untuk uji pertama jika sertifikat/NTP belum siap.
+// Jangan dipakai permanen.
+const bool ALLOW_INSECURE_TLS = false;
+
+// ============================================================
+// 2. PERANGKAT
+// ============================================================
+const int RELAY_PIN = 26;
+const bool RELAY_ACTIVE_LOW = true;          // cek modul relay Anda
+const int SENSOR_PIN = 34;                   // potensiometer demo, ADC1
+const unsigned long SENSOR_INTERVAL_MS = 30000;
+
+// ============================================================
+// 3. STATE & MQTT
+// ============================================================
+WiFiClientSecure tlsClient;
+PubSubClient mqtt(tlsClient);
+
+bool lightOn = false;
+int fanSpeed = 0;
+unsigned long lastSensorAt = 0;
+unsigned long lastReconnectAt = 0;
+
+// ------------------------------------------------------------
+// Helper topik & perangkat
+// ------------------------------------------------------------
+String nodeTopic(const String& suffix) {
+  return String("nexora/") + NODE_ID + "/" + suffix;
+}
+
+void applyLight(bool on) {
+  lightOn = on;
+  if (RELAY_ACTIVE_LOW) {
+    digitalWrite(RELAY_PIN, on ? LOW : HIGH);
+  } else {
+    digitalWrite(RELAY_PIN, on ? HIGH : LOW);
+  }
+}
+
+void applyFanSpeed(int speed) {
+  fanSpeed = constrain(speed, 0, 3);
+  // Hubungkan ke driver fan/PWM Anda di sini.
+  // Contoh ESP32 LEDC: ledcWrite(FAN_PWM_CHANNEL, fanSpeed * 85);
+}
+
+bool clockReady() {
+  return time(nullptr) > 1700000000;  // setelah November 2023
+}
+
+void waitForClock(unsigned long timeoutMs) {
+  unsigned long started = millis();
+  while (!clockReady() && millis() - started < timeoutMs) {
+    delay(250);
+  }
+}
+
+// ------------------------------------------------------------
+// Parser JSON kecil, khusus payload Nexora
+// ------------------------------------------------------------
+bool jsonGetString(const String& json, const char* key, String& out) {
+  String needle = String("\"") + key + "\"";
+  int keyPos = json.indexOf(needle);
+  if (keyPos < 0) return false;
+
+  int colon = json.indexOf(':', keyPos + needle.length());
+  if (colon < 0) return false;
+
+  int i = colon + 1;
+  while (i < (int)json.length() && isspace((unsigned char)json[i])) i++;
+  if (i >= (int)json.length() || json[i] != '"') return false;
+  i++;
+
+  String value;
+  while (i < (int)json.length()) {
+    char c = json[i++];
+    if (c == '"') {
+      out = value;
+      return true;
+    }
+    if (c == '\\' && i < (int)json.length()) {
+      char esc = json[i++];
+      switch (esc) {
+        case '"':  value += '"';  break;
+        case '\\': value += '\\'; break;
+        case '/':  value += '/';  break;
+        case 'n':  value += '\n'; break;
+        case 't':  value += '\t'; break;
+        default:   value += esc;  break;
+      }
+    } else {
+      value += c;
+    }
+  }
+  return false;
+}
+
+bool jsonGetRaw(const String& json, const char* key, String& out, bool& isString) {
+  String needle = String("\"") + key + "\"";
+  int keyPos = json.indexOf(needle);
+  if (keyPos < 0) return false;
+
+  int colon = json.indexOf(':', keyPos + needle.length());
+  if (colon < 0) return false;
+
+  int i = colon + 1;
+  while (i < (int)json.length() && isspace((unsigned char)json[i])) i++;
+  if (i >= (int)json.length()) return false;
+
+  if (json[i] == '"') {
+    isString = true;
+    return jsonGetString(json, key, out);
+  }
+
+  int start = i;
+  while (i < (int)json.length() && json[i] != ',' && json[i] != '}') i++;
+  out = json.substring(start, i);
+  out.trim();
+  isString = false;
+  return out.length() > 0;
+}
+
+bool jsonGetDouble(const String& json, const char* key, double& out) {
+  String raw;
+  bool isString = false;
+  if (!jsonGetRaw(json, key, raw, isString) || isString) return false;
+
+  char buffer[32];
+  raw.toCharArray(buffer, sizeof(buffer));
+  char* end = nullptr;
+  out = strtod(buffer, &end);
+  return end != buffer && *end == '\0';
+}
+
+bool jsonGetBool(const String& json, const char* key, bool& out) {
+  String raw;
+  bool isString = false;
+  if (!jsonGetRaw(json, key, raw, isString) || isString) return false;
+
+  if (raw == "true")  { out = true;  return true; }
+  if (raw == "false") { out = false; return true; }
+  return false;
+}
+
+// ------------------------------------------------------------
+// Publikasi state
+// ------------------------------------------------------------
+void publishLightState() {
+  bool ok = mqtt.publish(
+    nodeTopic("light/state").c_str(),
+    lightOn ? "true" : "false",
+    true
+  );
+  Serial.printf("light/state -> %s (%s)\n",
+                lightOn ? "true" : "false",
+                ok ? "ok" : "gagal");
+}
+
+void publishFanState() {
+  char value[8];
+  snprintf(value, sizeof(value), "%d", fanSpeed);
+  mqtt.publish(nodeTopic("fan/speed/state").c_str(), value, true);
+  Serial.printf("fan/speed/state -> %s\n", value);
+}
+
+void publishSensorLevel() {
+  int raw = analogRead(SENSOR_PIN);
+  float level = (raw / 4095.0f) * 100.0f;
+  char value[16];
+  snprintf(value, sizeof(value), "%.1f", level);
+  mqtt.publish(nodeTopic("sensor/level/state").c_str(), value, true);
+  Serial.printf("sensor/level/state -> %s\n", value);
+}
+
+void publishAllState() {
+  publishLightState();
+  publishFanState();
+  publishSensorLevel();
+}
+
+// ------------------------------------------------------------
+// Command dari Nexora: nexora/<id>/<key>/set
+// ------------------------------------------------------------
+void onMqttMessage(char* topic, byte* payload, unsigned int length) {
+  String topicString(topic);
+  String prefix = String("nexora/") + NODE_ID + "/";
+
+  if (!topicString.startsWith(prefix) || !topicString.endsWith("/set")) {
+    return;
+  }
+
+  String key = topicString.substring(
+    prefix.length(),
+    topicString.length() - 4
+  );
+
+  String body;
+  body.reserve(length);
+  for (unsigned int i = 0; i < length; i++) {
+    body += (char)payload[i];
+  }
+
+  String commandId;
+  if (!jsonGetString(body, "id", commandId) || commandId.length() == 0) {
+    Serial.println("Abaikan: command tanpa id.");
+    return;
+  }
+
+  double expiresAt = 0;
+  if (jsonGetDouble(body, "expires_at", expiresAt) && clockReady()) {
+    if ((double)time(nullptr) > expiresAt + 1.0) {
+      Serial.println("Abaikan: command kedaluwarsa.");
+      return;
+    }
+  }
+
+  bool handled = false;
+
+  if (key == "light") {
+    bool requested = false;
+    if (jsonGetBool(body, "value", requested)) {
+      applyLight(requested);
+      publishLightState();
+      handled = true;
+    }
+  } else if (key == "fan/speed") {
+    double numeric = 0;
+    if (jsonGetDouble(body, "value", numeric) && isfinite(numeric)) {
+      int requested = (int)lround(numeric);
+      applyFanSpeed(requested);   // dijepit ke 0..3
+      publishFanState();
+      handled = true;
+    }
+  }
+
+  if (!handled) {
+    Serial.println("Abaikan: endpoint/nilai tidak didukung.");
+    publishAllState();            // sinkronkan ulang UI
+    return;
+  }
+
+  String ack = String("{\"id\":\"") + commandId + "\"}";
+  mqtt.publish(nodeTopic("ack").c_str(), ack.c_str(), false);
+  Serial.println("Command diterapkan: " + key);
+}
+
+// ------------------------------------------------------------
+// Koneksi MQTT
+// ------------------------------------------------------------
+void connectMQTT() {
+  String availability = nodeTopic("availability");
+
+  Serial.print("MQTT connect...");
+  bool connected = mqtt.connect(
+    NODE_ID,
+    NODE_ID,
+    NODE_TOKEN,
+    availability.c_str(),
+    1,      // will QoS
+    true,   // will retain
+    "offline"
+  );
+
+  if (!connected) {
+    Serial.printf(" gagal, state=%d\n", mqtt.state());
+    return;
+  }
+
+  Serial.println(" ok.");
+  mqtt.subscribe(nodeTopic("#").c_str(), 1);
+  mqtt.publish(availability.c_str(), "online", true);
+  publishAllState();
+}
+
+// ------------------------------------------------------------
+// Setup
+// ------------------------------------------------------------
+void setup() {
+  Serial.begin(115200);
+  delay(300);
+
+  pinMode(RELAY_PIN, OUTPUT);
+  applyLight(false);              // fail-safe: mati saat boot
+  pinMode(SENSOR_PIN, INPUT);
+
+  Serial.println();
+  Serial.println("Nexora Home — ESP32 node");
+  Serial.printf("Node ID: %s\n", NODE_ID);
+
+  WiFi.mode(WIFI_STA);
+  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+  Serial.print("WiFi");
+  unsigned long wifiStarted = millis();
+  while (WiFi.status() != WL_CONNECTED && millis() - wifiStarted < 20000) {
+    delay(500);
+    Serial.print(".");
+  }
+  Serial.println();
+
+  if (WiFi.status() != WL_CONNECTED) {
+    Serial.println("WiFi gagal. Restart 5 detik...");
+    delay(5000);
+    ESP.restart();
+  }
+
+  Serial.print("IP ESP32: ");
+  Serial.println(WiFi.localIP());
+
+  configTime(0, 0, "pool.ntp.org", "time.apple.com");
+  waitForClock(15000);
+  Serial.printf("Jam: %s\n", clockReady() ? "siap" : "BELUM siap");
+
+  if (ALLOW_INSECURE_TLS) {
+    tlsClient.setInsecure();
+    Serial.println("PERINGATAN: verifikasi TLS dimatikan (hanya uji).");
+  } else {
+    tlsClient.setCACert(ROOT_CA);
+  }
+
+  mqtt.setServer(MQTT_HOST, MQTT_PORT);
+  mqtt.setCallback(onMqttMessage);
+  mqtt.setKeepAlive(30);
+  mqtt.setSocketTimeout(10);
+  mqtt.setBufferSize(512);
+}
+
+// ------------------------------------------------------------
+// Loop
+// ------------------------------------------------------------
+void loop() {
+  if (WiFi.status() != WL_CONNECTED) {
+    delay(1000);
+    return;
+  }
+
+  if (!mqtt.connected()) {
+    if (millis() - lastReconnectAt >= 5000) {
+      lastReconnectAt = millis();
+      connectMQTT();
+    }
+    return;
+  }
+
+  mqtt.loop();
+
+  if (millis() - lastSensorAt >= SENSOR_INTERVAL_MS) {
+    lastSensorAt = millis();
+    publishSensorLevel();
+  }
+}
+      </script>
+
+      <h3>Bagian penting dari kode</h3>
+      <div class="grid-2">
+        <div class="card">
+          <h4>Koneksi aman</h4>
+          <p>
+            <code>WiFiClientSecure</code> memakai PEM sertifikat Nexora. Jangan pakai
+            <code>setInsecure()</code> di produksi; hanya untuk uji pertama.
+          </p>
+        </div>
+        <div class="card">
+          <h4>Last will</h4>
+          <p>
+            <code>connect(..., "offline")</code> membuat broker otomatis mengumumkan
+            offline jika koneksi putus mendadak.
+          </p>
+        </div>
+        <div class="card">
+          <h4>Retained state</h4>
+          <p>
+            Parameter <code>true</code> pada <code>publish()</code> menyimpan nilai
+            terakhir. UI bisa langsung menampilkan state setelah dibuka.
+          </p>
+        </div>
+        <div class="card">
+          <h4>Validasi command</h4>
+          <p>
+            Firmware memeriksa <code>id</code>, <code>expires_at</code>, tipe nilai, dan
+            rentang 0–3 untuk kipas sebelum menerapkan aksi.
+          </p>
+        </div>
+        <div class="card">
+          <h4>Fail-safe</h4>
+          <p>
+            Relay dimatikan saat boot. Jika broker hilang, perangkat tetap pada state
+            aman sampai menerima perintah baru.
+          </p>
+        </div>
+        <div class="card">
+          <h4>Ack</h4>
+          <p>
+            Setelah aksi berhasil, node mengirim <code>{"id":"..."}</code> ke topik
+            <code>ack</code>. Ini berguna untuk audit dan pengembangan berikutnya.
+          </p>
+        </div>
+      </div>
+
+      <h3>Uji pertama vs produksi</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Tahap</th><th>Setelan</th><th>Tujuan</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Uji pertama</td>
+              <td><code>ALLOW_INSECURE_TLS = true</code></td>
+              <td>Memastikan WiFi, IP, port, token, dan topik benar tanpa hambatan sertifikat.</td>
+            </tr>
+            <tr>
+              <td>Produksi</td>
+              <td><code>ALLOW_INSECURE_TLS = false</code> + PEM</td>
+              <td>Verifikasi sertifikat dan hostname; token tidak dikirim ke server palsu.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout warn">
+        <strong>Sertifikat membutuhkan jam yang benar</strong>
+        <p>
+          ESP32 harus sync waktu (NTP) sebelum verifikasi TLS. Jika jam masih 1970,
+          handshake bisa gagal. Untuk jaringan tanpa internet, sediakan NTP lokal atau
+          gunakan mode uji insecure hanya sementara.
+        </p>
+      </div>
+    </section>
+
+    <section id="verifikasi">
+      <p class="kicker">07 — Uji</p>
+      <h2>Verifikasi end-to-end</h2>
+      <p class="lead">
+        Lakukan berurutan. Jika satu langkah gagal, perbaiki dulu sebelum lanjut.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Yang diperiksa</th><th>Hasil yang diharapkan</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>Settings → Home MQTT Broker</td><td>Status <strong>Running</strong>, port 8883</td></tr>
+            <tr><td>2</td><td>Home → node</td><td>Titik hijau dan label <strong>Online</strong></td></tr>
+            <tr><td>3</td><td>Endpoint muncul</td><td><code>light</code>, <code>fan/speed</code>, <code>sensor/level</code></td></tr>
+            <tr><td>4</td><td>Toggle light</td><td>Relay berbunyi; state berubah menjadi On/Off</td></tr>
+            <tr><td>5</td><td>Stepper fan/speed</td><td>Nilai 0–3 berubah; firmware menolak nilai di luar rentang</td></tr>
+            <tr><td>6</td><td>Sensor</td><td>Nilai read-only berubah setiap ±30 detik</td></tr>
+            <tr><td>7</td><td>Cabut daya ESP32</td><td>LWT membuat node menjadi Offline</td></tr>
+            <tr><td>8</td><td>Hapus node di Home</td><td>Sesi aktif terputus dan token tidak berlaku lagi</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Opsional: tes broker tanpa firmware</h3>
+      <p>
+        Sebelum menyentuh hardware, uji broker dan token memakai klien Python
+        bawaan proyek. Klien ini hanya memakai standard library, jadi tidak perlu
+        <code>brew install</code>, Mosquitto, atau paket Python tambahan.
+      </p>
+      <div class="code">
+        <div class="code-head">
+          <span class="file">Terminal — uji manual terhadap app</span>
+          <button class="copy" type="button" data-copy>Salin</button>
+        </div>
+        <pre><code data-src="mqtt-client-code"></code></pre>
+      </div>
+      <script type="text/plain" id="mqtt-client-code">
+# Salin PEM dari Settings → LAN Server dan token node dari Home.
+python3 Scripts/mqtt-test-client/mqtt_test_client.py \
+  --host 192.168.1.10 \
+  --port 8883 \
+  --ca ~/Downloads/nexora.pem \
+  --node-id esp32-kamar \
+  --token 'nxr_TOKEN_ANDA'
+      </script>
+
+      <p>
+        Untuk menguji source broker secara otomatis, jalankan harness. Script ini
+        mengompilasi broker Swift yang sama, memakai port loopback sementara, lalu
+        menjalankan 13 pemeriksaan: TLS, token, subscribe, retained, command,
+        ack, LWT, availability offline, dan penolakan ACL.
+      </p>
+      <div class="code">
+        <div class="code-head">
+          <span class="file">Terminal — uji otomatis dari source</span>
+          <button class="copy" type="button" data-copy>Salin</button>
+        </div>
+        <pre><code data-src="mqtt-harness-code"></code></pre>
+      </div>
+      <script type="text/plain" id="mqtt-harness-code">
+Scripts/test-mqtt-client.sh
+
+# Cetak setiap paket MQTT:
+Scripts/test-mqtt-client.sh --verbose
+      </script>
+
+      <div class="callout warn">
+        <strong>Catatan Python di macOS</strong>
+        <p>
+          Jika memakai <code>/usr/bin/python3</code> bawaan macOS (LibreSSL),
+          gunakan opsi <code>--fingerprint</code> atau Python yang memakai
+          OpenSSL 3. Script otomatis memilih pinning fingerprint saat mendeteksi
+          LibreSSL.
+        </p>
+      </div>
+    </section>
+
+    <section id="troubleshooting">
+      <p class="kicker">08 — Diagnosa</p>
+      <h2>Troubleshooting</h2>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Gejala</th><th>Penyebab umum</th><th>Perbaikan</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>TLS handshake gagal / koneksi reset</td>
+              <td>Jam ESP32 belum sync, IP tidak ada di SAN sertifikat, PEM salah, atau sertifikat sudah diregenerasi</td>
+              <td>Sync NTP; salin PEM terbaru; pastikan IP Mac sama dengan yang tercantum; restart aplikasi setelah regenerasi</td>
+            </tr>
+            <tr>
+              <td><code>mqtt.state() = -2</code></td>
+              <td>TCP/TLS tidak bisa terhubung</td>
+              <td>Cek IP, port, firewall, dan status broker</td>
+            </tr>
+            <tr>
+              <td><code>mqtt.state() = 4</code></td>
+              <td>Username/token salah</td>
+              <td>Samakan username dengan Client ID dan salin token persis</td>
+            </tr>
+            <tr>
+              <td><code>mqtt.state() = 5</code></td>
+              <td>Tidak diizinkan (misalnya will di luar prefix)</td>
+              <td>Pastikan will topic <code>nexora/&lt;nodeID&gt;/availability</code></td>
+            </tr>
+            <tr>
+              <td>Koneksi langsung ditutup</td>
+              <td>Publish/subscribe ke prefix node lain</td>
+              <td>Gunakan hanya <code>nexora/&lt;nodeID&gt;/...</code></td>
+            </tr>
+            <tr>
+              <td>Endpoint tidak muncul di Home</td>
+              <td>Topik salah, retain false, atau node ID tidak cocok</td>
+              <td>Gunakan <code>nexora/&lt;nodeID&gt;/&lt;key&gt;/state</code> dan <code>retain=true</code></td>
+            </tr>
+            <tr>
+              <td>Port 8883 gagal dibuka</td>
+              <td>Port dipakai proses lain atau izin firewall</td>
+              <td>Ganti port di Settings, sesuaikan firmware, izinkan firewall</td>
+            </tr>
+            <tr>
+              <td>Node sering terputus</td>
+              <td>Keep-alive terlalu ketat, WiFi lemah, atau Client ID duplikat</td>
+              <td>Perbaiki WiFi; pastikan satu Client ID satu perangkat; broker memutus sesi lama</td>
+            </tr>
+            <tr>
+              <td>Sertifikat baru tidak dipakai MQTT</td>
+              <td>Broker masih memakai identitas lama di memori</td>
+              <td>Quit Nexora sepenuhnya, buka lagi, lalu nyalakan broker</td>
+            </tr>
+            <tr>
+              <td>IP Mac berubah</td>
+              <td>DHCP memberi alamat baru</td>
+              <td>Beri DHCP reservation; regenerate sertifikat; update firmware</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <strong>Urutan diagnosa cepat</strong>
+        <ol>
+          <li>Apakah broker <strong>Running</strong> di Settings?</li>
+          <li>Apakah ESP32 mendapat IP dan bisa ping Mac?</li>
+          <li>Apakah jam ESP32 sudah benar?</li>
+          <li>Apakah PEM yang dipakai adalah sertifikat terbaru?</li>
+          <li>Apakah Client ID dan token cocok?</li>
+          <li>Apakah topik state berada di bawah prefix node?</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="keamanan">
+      <p class="kicker">09 — Keamanan</p>
+      <h2>Keamanan &amp; keselamatan listrik</h2>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Keamanan jaringan</h3>
+          <ul class="clean">
+            <li>Broker hanya menerima peer LAN dan loopback.</li>
+            <li>Jangan port-forward 8883 ke internet.</li>
+            <li>Gunakan token unik per node.</li>
+            <li>Hapus node untuk revoke akses segera.</li>
+            <li>Verifikasi TLS di produksi; hindari insecure.</li>
+            <li>Simpan token di NVS/secrets, bukan source publik.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Keselamatan listrik</h3>
+          <ul class="clean">
+            <li>Beban mains wajib relay/SSR bersertifikat.</li>
+            <li>Gunakan opto-isolasi, fuse, earth, dan enclosure.</li>
+            <li>Sediakan sakelar override fisik.</li>
+            <li>Default saat boot/hilang koneksi: mati.</li>
+            <li>Kipas AC perlu evaluasi inrush/snubber.</li>
+            <li>Pekerjaan mains oleh teknisi kompeten.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout danger">
+        <strong>Batas tanggung jawab</strong>
+        <p>
+          Nexora hanya mengirim perintah MQTT. Nexora tidak mengetahui kondisi fisik
+          relay, suhu kabel, arus, atau kegagalan hardware. Firmware dan rangkaian
+          harus memiliki perlindungan sendiri: batas arus, timeout, sensor suhu,
+          sekring, dan fail-safe.
+        </p>
+      </div>
+    </section>
+
+    <section id="batasan">
+      <p class="kicker">10 — Cakupan</p>
+      <h2>Batasan Phase 9B</h2>
+      <p class="lead">
+        Fitur berikut sengaja belum ada agar broker tetap kecil, sederhana, dan aman.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Tidak didukung</th><th>Alternatif / rencana</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>QoS 2</td><td>Gunakan QoS 0/1; state retained sudah cukup untuk kontrol rumah</td></tr>
+            <tr><td>Persistent session</td><td>Clean session; node publish ulang state saat reconnect</td></tr>
+            <tr><td>MQTT 5</td><td>MQTT 3.1.1</td></tr>
+            <tr><td>MQTT over WebSocket</td><td>TCP + TLS langsung</td></tr>
+            <tr><td>Bridge Mosquitto/Home Assistant</td><td>Direncanakan di 9C jika perlu</td></tr>
+            <tr><td>Scene menunggu ack / verifikasi state</td><td>Scene mengirim sekali; UI dikoreksi oleh <code>/state</code> berikutnya</td></tr>
+            <tr><td>Schedule mengejar run yang terlewat</td><td>Hanya berjalan saat Nexora aktif; tidak ada catch-up</td></tr>
+            <tr><td>Membuat rooms/scenes/schedules dari PWA</td><td>Dibuat di app Mac; PWA hanya melihat dan mengontrol</td></tr>
+            <tr><td>Membuat entri clipboard dari browser</td><td>Browser hanya membaca dan menyalin ulang item yang sudah ada</td></tr>
+            <tr><td>Mengubah watchlist Stock dari browser</td><td>Tab Stock read-only; edit <code>stock-watchlists.json</code> dari app Mac</td></tr>
+            <tr><td>Preview atau transfer gambar clipboard</td><td>Item gambar tampil sebagai placeholder; file tetap di Mac</td></tr>
+            <tr><td>UI riwayat telemetri</td><td>Data sudah ada di SQLite; UI menyusul</td></tr>
+            <tr><td>Clustering / cloud relay</td><td>Tidak termasuk desain local-first</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout warn">
+        <strong>Belum diuji dengan hardware nyata</strong>
+        <p>
+          Build, unit test, dan loopback integration test sudah lulus. Namun pengujian
+          dengan ESP32/STM32/Jetson fisik, TLS trust nyata, dan pengukuran memori 24 jam
+          belum dilakukan di lingkungan ini. Lakukan smoke test sebelum memakai beban
+          penting.
+        </p>
+      </div>
+    </section>
+
+    <section id="checklist">
+      <p class="kicker">11 — Checklist</p>
+      <h2>Checklist sebelum dipakai harian</h2>
+
+      <ul class="checklist">
+        <li><input type="checkbox" id="c1"><label for="c1">Broker <strong>Running</strong> dan port sesuai firmware.</label></li>
+        <li><input type="checkbox" id="c2"><label for="c2">Node dibuat dan token disimpan aman.</label></li>
+        <li><input type="checkbox" id="c3"><label for="c3">IP Mac memakai DHCP reservation.</label></li>
+        <li><input type="checkbox" id="c4"><label for="c4">PEM terbaru dipasang di firmware.</label></li>
+        <li><input type="checkbox" id="c5"><label for="c5">Jam ESP32 sync NTP; TLS terverifikasi.</label></li>
+        <li><input type="checkbox" id="c6"><label for="c6">Node Online dan semua endpoint muncul.</label></li>
+        <li><input type="checkbox" id="c7"><label for="c7">Toggle, stepper, dan sensor bekerja.</label></li>
+        <li><input type="checkbox" id="c7b"><label for="c7b">Node sudah dimasukkan ke ruang yang benar.</label></li>
+        <li><input type="checkbox" id="c7c"><label for="c7c">Scene diuji manual dan hasil akhirnya sesuai <code>/state</code>.</label></li>
+        <li><input type="checkbox" id="c7d"><label for="c7d">Schedule memakai jam lokal dan hari yang benar; cek sekali saat app terbuka.</label></li>
+        <li><input type="checkbox" id="c7e"><label for="c7e">PWA Home diuji dengan <code>homeRead</code> saja dan dengan <code>homeControl</code>.</label></li>
+        <li><input type="checkbox" id="c7f"><label for="c7f">PWA Clipboard hanya muncul setelah kapabilitas <code>clipboard</code> diberikan; perangkat tanpa izin mendapat <code>403</code>.</label></li>
+        <li><input type="checkbox" id="c7g"><label for="c7g">Copy ke perangkat dan Send to Mac clipboard diuji pada browser target.</label></li>
+        <li><input type="checkbox" id="c7h"><label for="c7h">PWA Stock hanya muncul setelah kapabilitas <code>stock</code> diberikan; perangkat tanpa izin mendapat <code>403</code>.</label></li>
+        <li><input type="checkbox" id="c8"><label for="c8">LWT Offline teruji saat daya dicabut.</label></li>
+        <li><input type="checkbox" id="c9"><label for="c9">Relay/aktuator fail-safe mati saat boot.</label></li>
+        <li><input type="checkbox" id="c10"><label for="c10">Beban mains memakai relay/SSR bersertifikat dan enclosure.</label></li>
+        <li><input type="checkbox" id="c11"><label for="c11">Tidak ada port forwarding 8883 ke internet.</label></li>
+        <li><input type="checkbox" id="c12"><label for="c12">Token tidak masuk repository publik.</label></li>
+      </ul>
+
+      <div class="callout ok">
+        <strong>Setelah checklist lolos</strong>
+        <p>
+          Simpan konfigurasi firmware di file secrets, dokumentasikan pin dan topik
+          setiap node, lalu uji ulang setelah setiap perubahan firmware atau sertifikat.
+        </p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>Nexora Home — panduan produk &amp; manual code</span>
+    <span>Versi dokumen: 2026-12-14 · Nexora 0.15.0 · schema v6 · MQTT interop 13/13</span>
+  </div>
+</footer>
+
+<script>
+  // Isi blok kode dari script text/plain agar karakter < > & tidak perlu di-escape.
+  document.querySelectorAll('code[data-src]').forEach(function (codeEl) {
+    var source = document.getElementById(codeEl.getAttribute('data-src'));
+    if (!source) return;
+    codeEl.textContent = source.textContent.replace(/^\s*\n/, '').replace(/\s+$/, '');
+  });
+
+  // Copy button
+  async function copyText(text, button) {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (error) {
+      var area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      document.body.removeChild(area);
+    }
+
+    var original = button.textContent;
+    button.textContent = 'Tersalin';
+    setTimeout(function () { button.textContent = original; }, 1400);
+  }
+
+  document.addEventListener('click', function (event) {
+    var button = event.target.closest('[data-copy]');
+    if (!button) return;
+    var container = button.closest('.code');
+    var code = container ? container.querySelector('code') : null;
+    if (code) copyText(code.textContent, button);
+  });
+
+  // Active TOC
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+  var byId = {};
+  links.forEach(function (link) {
+    byId[link.getAttribute('href').slice(1)] = link;
+  });
+
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+
+  function updateTOC() {
+    var current = sections[0];
+    var offset = 140;
+    sections.forEach(function (section) {
+      if (section.getBoundingClientRect().top <= offset) current = section;
+    });
+    if (!current) return;
+    links.forEach(function (link) { link.classList.remove('active'); });
+    var active = byId[current.id];
+    if (active) active.classList.add('active');
+  }
+
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      updateTOC();
+      ticking = false;
+    });
+  }, { passive: true });
+
+  updateTOC();
+</script>
+
+</body>
+</html>
